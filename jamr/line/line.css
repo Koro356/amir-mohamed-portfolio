@@ -1,0 +1,74 @@
+/* JAMR waitlist — guest page. Builds on ../style.css (paper, ink, tomato, one font). */
+.line-page { min-height: 100vh; display: flex; flex-direction: column; }
+.line-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: max(14px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) 14px max(16px, env(safe-area-inset-left)); border-block-end: 2px solid var(--ink); background: var(--paper); }
+.line-header .lang { margin-inline-start: 0; }
+.line-main { flex: 1; width: min(520px, 100%); margin-inline: auto; padding: 28px max(16px, env(safe-area-inset-right)) 48px max(16px, env(safe-area-inset-left)); }
+.line-footer { text-align: center; padding: 18px; font-size: .85rem; color: var(--ink-soft); }
+
+.panel { display: none; }
+body[data-state="join"] [data-panel="join"],
+body[data-state="waiting"] [data-panel="waiting"],
+body[data-state="notified"] [data-panel="notified"],
+body[data-state="done"] [data-panel="done"],
+body[data-state="loading"] [data-panel="loading"] { display: block; }
+
+.demo-banner { background: var(--saffron); color: var(--ink); font-weight: 600; font-size: .85rem; padding: 8px 12px; margin-block-end: 18px; border: 2px solid var(--ink); }
+.panel h1 { font-size: clamp(2.6rem, 12vw, 3.6rem); margin-block: 6px 10px; }
+.intro { color: var(--ink-soft); font-size: 1.05rem; }
+.queue-now { margin-block: 12px 22px; font-weight: 600; }
+.queue-now b { color: var(--tomato-ink); }
+
+/* join */
+.join-ticket { rotate: -.6deg; }
+.party { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.party button { min-height: 48px; border: 2px solid var(--ink); background: transparent; font: 800 1.15rem/1 var(--f-display); color: var(--ink); cursor: pointer; }
+.party button[aria-checked="true"] { background: var(--ink); color: var(--paper-2); }
+.party button:focus-visible { outline: 2px dashed var(--tomato); outline-offset: 2px; }
+.form-error { color: var(--tomato-ink); font-weight: 600; }
+
+/* waiting ticket */
+.wait-ticket { rotate: .6deg; text-align: center; }
+.wait-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; text-align: start; border-block-end: 3px double var(--ink); padding-block-end: 10px; }
+.hi { font-size: 1.1rem; }
+.ticket-no { font-weight: 600; }
+.ticket-no b { font-size: 1.2rem; font-variant-numeric: tabular-nums; }
+.place-label, .place-sub { font-size: 1.3rem; font-weight: 600; }
+.place-label { margin-block-start: 10px; }
+.place { font: 800 clamp(7rem, 40vw, 10rem)/.9 var(--f-display); letter-spacing: -.05em; color: var(--tomato); direction: ltr; }
+.place sup { font-size: .32em; letter-spacing: 0; vertical-align: top; position: relative; top: .35em; margin-inline-start: 4px; color: var(--ink); }
+.eta { display: inline-block; margin-block: 14px 4px; background: var(--saffron); padding: 6px 14px; font-weight: 600; rotate: -2deg; }
+.party-line { color: var(--ink-soft); font-size: .95rem; }
+.keep { font-size: .95rem; }
+.pulse-note { font-size: 1rem; color: var(--olive); }
+.wait-actions { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 18px; margin-block-start: 4px; }
+.text-link.leave { background: none; border: 0; padding: 0; font: inherit; font-weight: 500; color: var(--ink-soft); cursor: pointer; text-decoration: underline; text-decoration-color: var(--tomato); text-underline-offset: 5px; }
+.btn-ghost { background: transparent; color: var(--ink); }
+.demo-only { width: 100%; margin-block-start: 6px; }
+
+/* called */
+body[data-state="notified"] { background: var(--olive); color: var(--paper-2); }
+body[data-state="notified"] .line-header { background: var(--olive); border-color: var(--paper-2); }
+body[data-state="notified"] .logo-sub, body[data-state="notified"] .line-footer { color: rgb(247 238 220 / .8); }
+body[data-state="notified"] .lang { box-shadow: 3px 3px 0 var(--paper-2); border-color: var(--paper-2); }
+.ready { text-align: center; padding-block-start: 12px; }
+.ready h1 { font-size: clamp(3.2rem, 16vw, 4.8rem); color: var(--paper-2); }
+.ready-sub { font-size: 1.15rem; }
+.countdown { font: 800 clamp(5rem, 30vw, 7.5rem)/1 var(--f-display); margin-block-start: 28px; font-variant-numeric: tabular-nums; direction: ltr; }
+.count-label { margin-block-end: 28px; opacity: .85; }
+.btn-light { background: var(--paper-2); color: var(--ink); }
+.btn-saffron { background: var(--saffron); color: var(--ink); }
+.ready-actions { display: grid; gap: 14px; }
+.buzz-hint { margin-block-start: 16px; font-size: .9rem; opacity: .85; }
+.omw-done { color: var(--saffron); margin-block-start: 16px; }
+.ready.ringing h1 { animation: ring .9s ease-in-out 3; }
+@keyframes ring { 25% { transform: rotate(-3deg) scale(1.03); } 75% { transform: rotate(3deg) scale(1.03); } }
+
+/* done */
+[data-panel="done"] .btn { margin-block-start: 24px; }
+
+@media (prefers-reduced-motion: reduce) { .ready.ringing h1 { animation: none; } }
+
+/* undo restaurant-page overlaps that don't apply here */
+[hidden] { display: none !important; }
+.line-page .ticket { margin-block-end: 0; }
+.line-page .tear::before, .line-page .tear::after { background: var(--paper); }

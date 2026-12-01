@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <title>Host stand · JAMR</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%232B231E'/%3E%3Cpath d='M32 12c5 9 12 13 12 23a12 12 0 0 1-24 0c0-6 3-9 5-13 2 4 3 5 5 5-2-5 0-10 2-15z' fill='%23E3A72F'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="staff.css">
+<link rel="stylesheet" href="../fonts/fonts.css">
+</head>
+<body class="staff-page" data-state="loading">
+  <header class="staff-header">
+    <a class="logo" href="../" aria-label="JAMR home">
+      <span class="stamp" aria-hidden="true">ج</span>
+      <span class="logo-text"><span class="logo-en">Jamr</span><span class="logo-sub" data-i18n="host.sub">host stand</span></span>
+    </a>
+    <nav class="staff-nav" aria-label="Staff">
+      <a href="host.html" aria-current="page" data-i18n="nav.host">Line</a>
+      <a href="report.html" data-i18n="nav.report">Today's report</a>
+      <a href="sign.html" data-i18n="nav.sign">Door sign</a>
+    </nav>
+    <div class="staff-tools">
+      <button class="lang" id="lang-toggle" type="button" lang="ar" aria-label="اقرأ بالعربية">عربي</button>
+      <button class="text-btn signed-in" id="sign-out" type="button" data-i18n="signout">Sign out</button>
+    </div>
+  </header>
+
+  <main class="staff-main" id="main">
+    <p class="demo-banner" id="demo-banner" hidden data-i18n="demo.banner">Demo mode: a pretend evening at JAMR, kept in this browser. Open the guest page in another tab to see the two talk.</p>
+
+    <!-- sign in -->
+    <section class="panel login" data-panel="login">
+      <form class="ticket login-card" id="login-form" novalidate>
+        <p class="ticket-title" data-i18n="login.title">Staff sign-in</p>
+        <div class="row"><label for="s-email" data-i18n="login.email">Email</label><input id="s-email" type="email" autocomplete="username" dir="ltr" required></div>
+        <div class="row"><label for="s-pass" data-i18n="login.pass">Password</label><input id="s-pass" type="password" autocomplete="current-password" dir="ltr" required></div>
+        <p class="form-error" id="login-error" role="alert" hidden></p>
+        <button class="btn btn-full" type="submit" data-i18n="login.btn">Open the host stand</button>
+        <p class="hint" id="demo-hint" hidden data-i18n="login.demo">Demo: any email, password <b>jamr</b></p>
+      </form>
+    </section>
+
+    <section class="panel" data-panel="denied">
+      <h1 data-i18n="denied.title">This account isn't on the staff list</h1>
+      <p class="intro" data-i18n="denied.body">Ask the owner to add your email to the staff table in Supabase, then sign in again.</p>
+    </section>
+
+    <!-- the line -->
+    <section class="panel" data-panel="ready">
+      <div class="stats" id="stats"></div>
+
+      <div class="toolbar">
+        <button class="btn" type="button" id="walkin-open" aria-expanded="false" aria-controls="walkin-form" data-i18n="walkin.open">+ Add walk-in</button>
+        <p class="hand live-note"><span class="live-dot" aria-hidden="true"></span><span data-i18n="live">live</span></p>
+      </div>
+
+      <form class="ticket walkin" id="walkin-form" hidden novalidate>
+        <div class="walkin-grid">
+          <div class="row"><label for="w-name" data-i18n="walkin.name">Name</label><input id="w-name" type="text" maxlength="40" autocomplete="off"></div>
+          <div class="row"><span class="label" id="w-party-label" data-i18n="walkin.party">Guests</span>
+            <div class="stepper" role="group" aria-labelledby="w-party-label"><button type="button" id="w-minus" aria-label="−">−</button><output id="w-party">2</output><button type="button" id="w-plus" aria-label="+">+</button></div></div>
+          <div class="row"><label for="w-seat" data-i18n="walkin.seat">Seating</label>
+            <select id="w-seat"><option value="any" data-i18n="seat.any">Wherever's first</option><option value="inside" data-i18n="seat.inside">Inside</option><option value="terrace" data-i18n="seat.terrace">Terrace</option><option value="grill" data-i18n="seat.grill">By the grill</option></select></div>
+        </div>
+        <p class="form-error" id="walkin-error" role="alert" hidden></p>
+        <div class="walkin-actions"><button class="btn" type="submit" data-i18n="walkin.add">Add to the line</button><button class="text-btn" type="button" id="walkin-cancel" data-i18n="cancel">Cancel</button></div>
+      </form>
+
+      <div class="columns">
+        <section aria-labelledby="called-title">
+          <h2 class="col-title" id="called-title"><span data-i18n="called.title">Called</span> <span class="count" id="called-count"></span></h2>
+          <ol class="cards" id="called"></ol>
+        </section>
+        <section aria-labelledby="waiting-title">
+          <h2 class="col-title" id="waiting-title"><span data-i18n="waiting.title">Waiting</span> <span class="count" id="waiting-count"></span></h2>
+          <ol class="cards" id="waiting"></ol>
+        </section>
+      </div>
+    </section>
+
+    <section class="panel" data-panel="loading"><p class="intro">…</p></section>
+  </main>
+
+  <script src="vendor/supabase-2.45.4.js"></script>
+  <script src="config.js"></script>
+  <script src="backend.js"></script>
+  <script src="staff-i18n.js"></script>
+  <script src="host.js"></script>
+</body>
+</html>

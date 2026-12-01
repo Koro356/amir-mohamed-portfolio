@@ -1,0 +1,645 @@
+<!doctype html><html lang="en"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><link rel="stylesheet" href="fonts/fonts.css">
+<title>QUWWA Gym · Strength, built here</title>
+<meta name="description" content="QUWWA: coached strength, HIIT, boxing and mobility classes in Dubai. Start with a free 7-day trial.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23121212'/%3E%3Cpath d='M14 26h6v12h-6zM44 26h6v12h-6zM20 30h24v4H20z' fill='%23C6FF3D'/%3E%3C/svg%3E">
+</head><body>
+<style>
+/* QUWWA Gym — concept site by KWG
+   Layout: carbon page cut by diagonal edges; the weight plate drops over a tilted
+   orange marquee, sections slant into each other like a training floor. */
+:root {
+  --carbon: #121212;
+  --lime: #C6FF3D;
+  --steel: #2B2E33;
+  --chalk: #F2F2EE;
+  --orange: #FF5A1F;
+  --muted: #A7ABB2;
+  --line: rgb(242 242 238 / .14);
+
+  --f-display: "Anton", Impact, "Arial Narrow", sans-serif;
+  --f-body: "Inter", system-ui, sans-serif;
+  --f-mono: "Space Mono", ui-monospace, monospace;
+
+  --gutter: 16px;
+  --slant: 48px;
+  color-scheme: dark;
+}
+:root[lang="ar"] {
+  --f-display: "Cairo", system-ui, sans-serif;
+  --f-body: "Cairo", system-ui, sans-serif;
+}
+@media (min-width: 900px) { :root { --gutter: 40px; --slant: 96px; } }
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+body { margin: 0; background: var(--carbon); color: var(--chalk); font: 400 1rem/1.65 var(--f-body); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+:root[lang="ar"] body { line-height: 1.8; }
+img, svg { display: block; max-width: 100%; }
+h1, h2, h3 { font-family: var(--f-display); font-weight: 400; text-transform: uppercase; line-height: .95; margin: 0; letter-spacing: .005em; text-wrap: balance; }
+:root[lang="ar"] :is(h1, h2, h3) { font-weight: 900; text-transform: none; line-height: 1.25; letter-spacing: 0; }
+p { margin: 0; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; border-radius: 4px; }
+main { overflow-x: clip; }
+.wrap { width: min(1200px, 100%); margin-inline: auto; padding-inline: var(--gutter); }
+.skip { position: absolute; inset-inline-start: 12px; top: -60px; background: var(--lime); color: var(--carbon); padding: 8px 14px; z-index: 50; }
+.skip:focus { top: 12px; }
+
+.kicker { font: 700 .78rem/1.2 var(--f-mono); text-transform: uppercase; letter-spacing: .16em; color: var(--lime); margin-block-end: 14px; }
+:root[lang="ar"] .kicker { font-family: "Cairo", sans-serif; letter-spacing: 0; font-size: .95rem; }
+
+/* Header */
+.site-header { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: rgb(18 18 18 / .82); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-block-end: 1px solid var(--line); }
+.header-inner { display: flex; align-items: center; gap: 20px; height: 64px; }
+.logo { display: inline-flex; align-items: baseline; gap: 8px; text-decoration: none; direction: ltr; }
+.logo-en { font: 400 1.7rem/1 "Anton", Impact, sans-serif; letter-spacing: .06em; color: var(--chalk); }
+.logo-ar { font: 900 1.1rem/1 "Cairo", sans-serif; color: var(--lime); }
+nav { display: none; gap: 28px; margin-inline-start: auto; }
+nav a { text-decoration: none; font-size: .9rem; font-weight: 500; color: var(--muted); }
+nav a:hover { color: var(--lime); }
+.lang { margin-inline-start: auto; font: 600 .9rem/1 "Cairo", sans-serif; color: var(--chalk); background: none; border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; min-height: 38px; cursor: pointer; }
+.lang[lang="en"] { font-family: "Inter", sans-serif; }
+.lang:hover { border-color: var(--lime); color: var(--lime); }
+.btn.header-cta { display: none; }
+@media (min-width: 760px) { nav { display: flex; } .lang { margin-inline-start: 0; } .btn.header-cta { display: inline-flex; } }
+
+/* Buttons */
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-block-start: 32px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 26px; border-radius: 999px; font: 600 .95rem/1 var(--f-body); text-decoration: none; transition: transform .15s, background .2s, color .2s; }
+.btn:hover { transform: translateY(-2px); }
+.btn-sm { min-height: 40px; padding: 0 18px; font-size: .85rem; }
+.btn-lime { background: var(--lime); color: var(--carbon); }
+.btn-lime:hover { background: var(--chalk); }
+.btn-dark { background: var(--carbon); color: var(--lime); }
+.btn-ghost { border: 1px solid var(--line); color: var(--chalk); }
+.btn-ghost:hover { border-color: var(--lime); color: var(--lime); }
+
+/* Hero */
+.hero { position: relative; padding-block: 48px calc(var(--slant) + 40px); overflow: hidden; background: radial-gradient(50% 60% at 85% 30%, rgb(198 255 61 / .10), transparent 70%), var(--carbon); clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--slant)), 0 100%); }
+.ghost { position: absolute; inset-inline: 0; bottom: 6%; text-align: center; pointer-events: none; }
+.ghost span { font: 400 clamp(7rem, 30vw, 26rem)/.8 "Anton", Impact, sans-serif; color: transparent; -webkit-text-stroke: 1px rgb(242 242 238 / .08); white-space: nowrap; display: inline-block; animation: drift 40s linear infinite alternate; }
+:root[lang="ar"] .ghost span { font-family: "Cairo", sans-serif; font-weight: 900; }
+.hero-grid { position: relative; display: grid; gap: 32px; align-items: center; }
+.hero h1 { font-size: clamp(3.6rem, 15vw, 8.4rem); }
+:root[lang="ar"] .hero h1 { font-size: clamp(3rem, 12vw, 6.2rem); }
+.hl { color: var(--lime); }
+.lead { margin-block-start: 22px; max-width: 33em; color: #D6D8DC; font-size: 1.05rem; }
+.stats { display: flex; flex-wrap: wrap; gap: 14px 36px; margin: 36px 0 0; padding-block-start: 20px; border-block-start: 1px solid var(--line); }
+.stats dt { font: 400 .72rem/1.2 var(--f-mono); text-transform: uppercase; letter-spacing: .14em; color: var(--muted); }
+:root[lang="ar"] .stats dt { font-family: "Cairo", sans-serif; letter-spacing: 0; font-size: .85rem; }
+.stats dd { margin: 6px 0 0; font: 700 1.5rem/1 var(--f-mono); color: var(--chalk); }
+:root[lang="ar"] .stats dd { font-family: "Cairo", sans-serif; font-weight: 800; }
+
+@media (min-width: 900px) { .hero { padding-block-start: 72px; } .hero-text { max-width: 900px; } }
+
+/* Marquee — tilted, overlapping the hero's slanted edge */
+.marquee { position: relative; z-index: 3; background: var(--orange); color: var(--carbon); overflow: hidden; padding-block: 14px; margin-block: calc(-1 * var(--slant) / 2 - 24px) 0; rotate: -2deg; width: 104%; margin-inline-start: -2%; box-shadow: 0 20px 40px -20px rgb(0 0 0 / .8); }
+.marquee-track { display: flex; width: max-content; gap: 24px; align-items: center; animation: marquee 28s linear infinite; direction: ltr; }
+.marquee span { font: 400 clamp(1.6rem, 4vw, 2.4rem)/1 "Anton", Impact, sans-serif; text-transform: uppercase; white-space: nowrap; }
+:root[lang="ar"] .marquee span { font-family: "Cairo", sans-serif; font-weight: 900; line-height: 1.3; }
+.marquee i { font-style: normal; font-size: 1.1rem; }
+:root[dir="rtl"] .marquee-track { animation-direction: reverse; }
+
+/* Sections */
+.section { position: relative; padding-block: 80px; }
+.section h2 { font-size: clamp(2.6rem, 8vw, 5rem); }
+:root[lang="ar"] .section h2 { font-size: clamp(2.1rem, 6vw, 3.6rem); }
+.section-head { margin-block-end: 40px; max-width: 46rem; }
+.sub { margin-block-start: 12px; color: var(--muted); font-size: .9rem; }
+
+/* Types */
+.types { padding-block-start: 96px; }
+.type-grid { display: grid; gap: 14px; }
+@media (min-width: 640px) { .type-grid { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1000px) { .type-grid { grid-template-columns: repeat(4, 1fr); } }
+.type-card { position: relative; background: var(--steel); border-radius: 18px; padding: 24px; display: grid; gap: 12px; align-content: start; overflow: hidden; transition: background .25s, color .25s, transform .25s; }
+.type-card:hover { background: var(--lime); color: var(--carbon); transform: translateY(-4px); }
+.type-num { font: 700 .8rem/1 var(--f-mono); color: var(--lime); }
+.type-card:hover .type-num { color: var(--carbon); }
+.type-card h3 { font-size: 2.3rem; }
+.type-card p { font-size: .94rem; }
+.meta { display: flex; justify-content: space-between; align-items: center; font: 700 .8rem/1 var(--f-mono); margin-block-start: 6px; padding-block-start: 14px; border-block-start: 1px solid rgb(242 242 238 / .15); }
+.bars { display: inline-flex; gap: 4px; }
+.bars i { width: 14px; height: 6px; border-radius: 2px; background: rgb(242 242 238 / .2); }
+.bars i.on { background: var(--orange); }
+
+/* Timetable — chalk panel cut on a diagonal */
+.timetable { background: var(--chalk); color: var(--carbon); clip-path: polygon(0 var(--slant), 100% 0, 100% calc(100% - var(--slant)), 0 100%); padding-block: calc(var(--slant) + 64px); }
+.timetable .kicker { color: #4C6B00; }
+.days { display: flex; gap: 8px; overflow-x: auto; padding-block-end: 6px; scrollbar-width: none; }
+.days::-webkit-scrollbar { display: none; }
+.day { flex: 0 0 auto; min-width: 64px; min-height: 64px; border-radius: 14px; border: 1.5px solid #D2D3CD; background: transparent; color: var(--carbon); font: 700 .85rem/1.1 var(--f-mono); text-transform: uppercase; cursor: pointer; display: grid; place-items: center; gap: 2px; padding: 8px 12px; }
+:root[lang="ar"] .day { font-family: "Cairo", sans-serif; text-transform: none; }
+.day small { font-weight: 400; font-size: .7rem; opacity: .7; }
+.day[aria-selected="true"] { background: var(--carbon); color: var(--lime); border-color: var(--carbon); }
+.slots { list-style: none; margin: 24px 0 0; padding: 0; display: grid; gap: 10px; }
+.slot { display: grid; grid-template-columns: auto 1fr; gap: 6px 18px; align-items: center; background: #FFFFFF; border: 1px solid #E2E3DD; border-radius: 16px; padding: 16px 18px; }
+.slot-time { grid-row: span 2; font: 700 1.35rem/1 var(--f-mono); min-width: 4.6ch; }
+.slot-name { font: 400 1.6rem/1 "Anton", Impact, sans-serif; text-transform: uppercase; }
+:root[lang="ar"] .slot-name { font-family: "Cairo", sans-serif; font-weight: 900; font-size: 1.3rem; line-height: 1.3; }
+.slot-info { font-size: .86rem; color: #55585E; display: flex; flex-wrap: wrap; gap: 4px 14px; }
+.spots { font-family: var(--f-mono); font-weight: 700; }
+.spots.low { color: #C23A0A; }
+:root[lang="ar"] :is(.spots, .meta) { font-family: "Cairo", sans-serif; }
+.slot .btn { grid-column: 1 / -1; min-height: 44px; }
+@media (min-width: 720px) {
+  .slot { grid-template-columns: 6rem 1fr auto; }
+  .slot .btn { grid-column: 3; grid-row: 1 / span 2; }
+}
+
+/* Plans — pulled up under the timetable's slanted edge */
+.plans { margin-block-start: calc(-1 * var(--slant)); padding-block-start: calc(var(--slant) + 72px); }
+.plan-grid { display: grid; gap: 14px; }
+@media (min-width: 640px) { .plan-grid { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1040px) { .plan-grid { grid-template-columns: repeat(4, 1fr); align-items: stretch; } }
+.plan { position: relative; display: flex; flex-direction: column; gap: 16px; padding: 28px 24px; border: 1px solid var(--line); border-radius: 20px; background: #17181B; }
+.plan h3 { font-size: 1.9rem; }
+.price { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px; }
+.price b { font: 400 3.6rem/1 "Anton", Impact, sans-serif; }
+.price span { font: 400 .8rem/1.2 var(--f-mono); color: var(--muted); text-transform: uppercase; }
+:root[lang="ar"] .price span { font-family: "Cairo", sans-serif; text-transform: none; font-size: .9rem; }
+.plan ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; flex: 1; font-size: .93rem; }
+.plan li { padding-inline-start: 22px; position: relative; }
+.plan li::before { content: ""; position: absolute; inset-inline-start: 0; top: .6em; width: 10px; height: 2px; background: var(--lime); }
+.plan-hot { background: var(--lime); color: var(--carbon); border-color: var(--lime); }
+@media (min-width: 1040px) { .plan-hot { transform: translateY(-16px); } }
+.plan-hot .price span { color: #33410F; }
+.plan-hot li::before { background: var(--carbon); }
+.badge { position: absolute; top: -12px; inset-inline-end: 20px; background: var(--orange); color: var(--carbon); font: 700 .72rem/1 var(--f-mono); text-transform: uppercase; letter-spacing: .1em; padding: 7px 10px; border-radius: 999px; }
+:root[lang="ar"] .badge { font-family: "Cairo", sans-serif; letter-spacing: 0; font-size: .85rem; }
+.note { margin-block-start: 22px; font-size: .85rem; color: var(--muted); }
+
+/* Coaches */
+.coach-grid { display: grid; gap: 14px; grid-template-columns: 1fr 1fr; }
+@media (min-width: 1000px) { .coach-grid { grid-template-columns: repeat(4, 1fr); } }
+.coach { border-radius: 20px; background: var(--steel); padding: 14px 14px 20px; transition: transform .2s; transform-style: preserve-3d; will-change: transform; }
+.mono { aspect-ratio: 4 / 5; border-radius: 14px; margin-block-end: 14px; display: grid; place-items: center; font: 400 clamp(3rem, 12vw, 5.5rem)/1 "Anton", Impact, sans-serif; color: var(--carbon); background: repeating-linear-gradient(135deg, var(--c) 0 18px, color-mix(in srgb, var(--c) 82%, #000) 18px 36px); }
+.coach h3 { font-size: 1.35rem; }
+:root[lang="ar"] .coach h3 { font-size: 1.15rem; }
+.coach p { font-size: .85rem; color: var(--muted); margin-block-start: 4px; }
+
+/* Results */
+.results { background: var(--steel); clip-path: polygon(0 var(--slant), 100% 0, 100% 100%, 0 100%); padding-block: calc(var(--slant) + 64px) 80px; }
+.result-grid { display: grid; gap: 28px; }
+@media (min-width: 860px) { .result-grid { grid-template-columns: repeat(3, 1fr); } }
+.result { margin: 0; border-block-start: 2px solid var(--lime); padding-block-start: 18px; }
+.big { font: 400 clamp(4rem, 12vw, 6.5rem)/1 "Anton", Impact, sans-serif; color: var(--lime); direction: ltr; text-align: start; }
+:root[dir="rtl"] .big { text-align: end; }
+.big small { font-size: .4em; color: var(--chalk); margin-inline-start: 6px; }
+.result figcaption { margin-block-start: 12px; color: #D6D8DC; }
+.result figcaption b { display: block; margin-block-start: 6px; color: var(--muted); font-weight: 500; font-size: .9rem; }
+
+/* Visit */
+.visit-grid { display: grid; gap: 40px; align-items: end; }
+.visit h2 { margin-block-end: 28px; }
+.info { margin: 0; display: grid; gap: 0; }
+.info div { display: grid; grid-template-columns: 7.5rem 1fr; gap: 12px; padding-block: 16px; border-block-start: 1px solid var(--line); }
+.info dt { font: 700 .75rem/1.6 var(--f-mono); text-transform: uppercase; letter-spacing: .12em; color: var(--lime); }
+:root[lang="ar"] .info dt { font-family: "Cairo", sans-serif; letter-spacing: 0; font-size: .9rem; }
+.info dd { margin: 0; }
+.wa-num { color: var(--lime); text-underline-offset: 3px; }
+@media (min-width: 900px) { .visit-grid { grid-template-columns: 1fr 1fr; gap: 80px; } }
+
+/* Footer */
+.site-footer { border-block-start: 1px solid var(--line); padding-block: 24px; font-size: .85rem; color: var(--muted); }
+.footer-inner { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; justify-content: space-between; }
+.logo-small .logo-en { font-size: 1.2rem; }
+
+/* Motion */
+.js .reveal { transform: translateY(18px); transition: transform .7s ease; }
+.js .reveal.in { transform: none; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes marquee { to { transform: translateX(-50%); } }
+@keyframes drift { from { transform: translateX(-6%); } to { transform: translateX(6%); } }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .js .reveal { transform: none; }
+}
+
+</style>
+<a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="logo" href="#top" aria-label="QUWWA home"><span class="logo-en">QUWWA</span><span class="logo-ar" lang="ar">قوّة</span></a>
+      <nav aria-label="Main">
+        <a href="#classes" data-i18n="nav.classes">Classes</a>
+        <a href="#plans" data-i18n="nav.plans">Plans</a>
+        <a href="#coaches" data-i18n="nav.coaches">Coaches</a>
+        <a href="#visit" data-i18n="nav.visit">Visit</a>
+      </nav>
+      <button class="lang" id="lang-toggle" type="button" lang="ar" aria-label="اقرأ بالعربية">عربي</button>
+      <a class="btn btn-lime btn-sm header-cta wa-link" data-wa="trial" href="https://wa.me/971558910354" target="_blank" rel="noopener" data-i18n="nav.cta">Free trial</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero" id="top">
+      <div class="ghost" aria-hidden="true"><span data-i18n="hero.ghost">QUWWA</span></div>
+      <div class="wrap hero-grid">
+        <div class="hero-text reveal">
+          <p class="kicker" data-i18n="hero.kicker">Dubai · Strength &amp; conditioning</p>
+          <h1 data-i18n="hero.title">Strength,<br><span class="hl">built here.</span></h1>
+          <p class="lead" data-i18n="hero.lead">Coached small-group classes for every level. Never lifted before? Perfect. Your coach knows your name, your numbers and your next step.</p>
+          <div class="actions">
+            <a class="btn btn-lime wa-link" data-wa="trial" href="https://wa.me/971558910354" target="_blank" rel="noopener" data-i18n="hero.cta1">Start 7-day free trial</a>
+            <a class="btn btn-ghost" href="#classes" data-i18n="hero.cta2">See the timetable</a>
+          </div>
+          <dl class="stats">
+            <div><dt data-i18n="stat.1l">Open</dt><dd data-i18n="stat.1">6am–11pm</dd></div>
+            <div><dt data-i18n="stat.2l">Classes a day</dt><dd>14</dd></div>
+            <div><dt data-i18n="stat.3l">Max per class</dt><dd>12</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- MARQUEE -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span data-i18n="m.1">Strength</span><i>✦</i><span data-i18n="m.2">HIIT</span><i>✦</i><span data-i18n="m.3">Boxing</span><i>✦</i><span data-i18n="m.4">Mobility</span><i>✦</i><span data-i18n="m.5">Personal training</span><i>✦</i>
+        <span data-i18n="m.1">Strength</span><i>✦</i><span data-i18n="m.2">HIIT</span><i>✦</i><span data-i18n="m.3">Boxing</span><i>✦</i><span data-i18n="m.4">Mobility</span><i>✦</i><span data-i18n="m.5">Personal training</span><i>✦</i>
+      </div>
+    </div>
+
+    <!-- CLASS TYPES -->
+    <section class="section types">
+      <div class="wrap">
+        <header class="section-head reveal">
+          <p class="kicker" data-i18n="types.kicker">01 · What we train</p>
+          <h2 data-i18n="types.title">Four ways to get strong</h2>
+        </header>
+        <div class="type-grid">
+          <article class="type-card reveal">
+            <span class="type-num">01</span>
+            <h3 data-i18n="t.strength">Strength</h3>
+            <p data-i18n="t.strengthD">Squat, press, deadlift. Coached technique and a program that tracks your numbers.</p>
+            <p class="meta"><span data-i18n="t.m60">60 min</span><span class="bars" aria-label="Intensity 3 of 4"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></p>
+          </article>
+          <article class="type-card reveal">
+            <span class="type-num">02</span>
+            <h3 data-i18n="t.hiit">HIIT</h3>
+            <p data-i18n="t.hiitD">Short, hard intervals on bikes, sleds and rowers. You will sweat; you will smile after.</p>
+            <p class="meta"><span data-i18n="t.m45">45 min</span><span class="bars" aria-label="Intensity 4 of 4"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></p>
+          </article>
+          <article class="type-card reveal">
+            <span class="type-num">03</span>
+            <h3 data-i18n="t.boxing">Boxing</h3>
+            <p data-i18n="t.boxingD">Pads, bags and footwork. Learn real combinations without getting hit.</p>
+            <p class="meta"><span data-i18n="t.m50">50 min</span><span class="bars" aria-label="Intensity 3 of 4"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></p>
+          </article>
+          <article class="type-card reveal">
+            <span class="type-num">04</span>
+            <h3 data-i18n="t.mobility">Mobility</h3>
+            <p data-i18n="t.mobilityD">Stretching and joint work to move better, recover faster and lift more.</p>
+            <p class="meta"><span data-i18n="t.m45">45 min</span><span class="bars" aria-label="Intensity 1 of 4"><i class="on"></i><i></i><i></i><i></i></span></p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- TIMETABLE -->
+    <section class="section timetable" id="classes">
+      <div class="wrap">
+        <header class="section-head reveal">
+          <p class="kicker" data-i18n="tt.kicker">02 · Timetable</p>
+          <h2 data-i18n="tt.title">Pick a class. Book it on WhatsApp.</h2>
+        </header>
+        <div class="days" role="tablist" aria-label="Day" id="days"></div>
+        <ol class="slots" id="slots" aria-live="polite"></ol>
+      </div>
+    </section>
+
+    <!-- PLANS -->
+    <section class="section plans" id="plans">
+      <div class="wrap">
+        <header class="section-head reveal">
+          <p class="kicker" data-i18n="plans.kicker">03 · Plans</p>
+          <h2 data-i18n="plans.title">Simple prices. No joining fee.</h2>
+        </header>
+        <div class="plan-grid">
+          <article class="plan reveal">
+            <h3 data-i18n="p.trial">Free trial</h3>
+            <p class="price"><b>0</b><span data-i18n="p.trialU">AED · 7 days</span></p>
+            <ul>
+              <li data-i18n="p.trial1">Any class, all week</li>
+              <li data-i18n="p.trial2">Intro chat with a coach</li>
+              <li data-i18n="p.trial3">No card needed</li>
+            </ul>
+            <a class="btn btn-ghost wa-link" data-wa="trial" href="https://wa.me/971558910354" target="_blank" rel="noopener" data-i18n="p.cta">Book on WhatsApp</a>
+          </article>
+          <article class="plan reveal">
+            <h3 data-i18n="p.starter">Starter</h3>
+            <p class="price"><b>450</b><span data-i18n="p.month">AED / month</span></p>
+            <ul>
+              <li data-i18n="p.starter1">8 classes a month</li>
+              <li data-i18n="p.starter2">Progress check every 4 weeks</li>
+              <li data-i18n="p.starter3">Open gym on weekends</li>
+            </ul>
+            <a class="btn btn-ghost wa-link" data-wa="starter" href="https://wa.me/971558910354" target="_blank" rel="noopener" data-i18n="p.cta">Book on WhatsApp</a>
+          </article>
+          <article class="plan plan-hot reveal">
+            <span class="badge" data-i18n="p.popular">Most popular</span>
+            <h3 data-i18n="p.unlimited">Unlimited</h3>
+            <p class="price"><b>650</b><span data-i18n="p.month">AED / month</span></p>
+            <ul>
+              <li data-i18n="p.unl1">Unlimited classes</li>
+              <li data-i18n="p.unl2">Personal program in the app</li>
+              <li data-i18n="p.unl3">Open gym every day</li>
+              <li data-i18n="p.unl4">1 free PT session a month</li>
+            </ul>
+            <a class="btn btn-dark wa-link" data-wa="unlimited" href="https://wa.me/971558910354" target="_blank" rel="noopener" data-i18n="p.cta">Book on WhatsApp</a>
+          </article>
+          <article class="plan reveal">
+            <h3 data-i18n="p.pt">Personal training</h3>
+            <p class="price"><span class="from" data-i18n="p.from">from</span><b>250</b><span data-i18n="p.session">AED / session</span></p>
+            <ul>
+              <li data-i18n="p.pt1">One-to-one, 60 minutes</li>
+              <li data-i18n="p.pt2">Packs of 10 for AED 2,200</li>
+              <li data-i18n="p.pt3">Nutrition guidance included</li>
+            </ul>
+            <a class="btn btn-ghost wa-link" data-wa="pt" href="https://wa.me/971558910354" target="_blank" rel="noopener" data-i18n="p.cta">Book on WhatsApp</a>
+          </article>
+        </div>
+        <p class="note" data-i18n="plans.note">Prices in UAE dirhams (AED), VAT included. Freeze your membership any time while travelling.</p>
+      </div>
+    </section>
+
+    <!-- COACHES -->
+    <section class="section coaches" id="coaches">
+      <div class="wrap">
+        <header class="section-head reveal">
+          <p class="kicker" data-i18n="co.kicker">04 · Coaches</p>
+          <h2 data-i18n="co.title">The people in your corner</h2>
+        </header>
+        <div class="coach-grid">
+          <article class="coach reveal" style="--c:#C6FF3D">
+            <div class="mono" aria-hidden="true">OH</div>
+            <h3 data-i18n="co.1">Omar Haddad</h3>
+            <p data-i18n="co.1d">Head coach · Strength &amp; powerlifting</p>
+          </article>
+          <article class="coach reveal" style="--c:#FF5A1F">
+            <div class="mono" aria-hidden="true">SM</div>
+            <h3 data-i18n="co.2">Sara Al Mansoori</h3>
+            <p data-i18n="co.2d">HIIT &amp; conditioning</p>
+          </article>
+          <article class="coach reveal" style="--c:#F2F2EE">
+            <div class="mono" aria-hidden="true">YK</div>
+            <h3 data-i18n="co.3">Yousef Karim</h3>
+            <p data-i18n="co.3d">Boxing</p>
+          </article>
+          <article class="coach reveal" style="--c:#9AA0A8">
+            <div class="mono" aria-hidden="true">LF</div>
+            <h3 data-i18n="co.4">Lina Farah</h3>
+            <p data-i18n="co.4d">Mobility &amp; recovery</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESULTS -->
+    <section class="section results">
+      <div class="wrap">
+        <header class="section-head reveal">
+          <p class="kicker" data-i18n="r.kicker">05 · Results</p>
+          <h2 data-i18n="r.title">Small steps. Big numbers.</h2>
+          <p class="sub" data-i18n="r.note">Sample member stories for this concept site.</p>
+        </header>
+        <div class="result-grid">
+          <figure class="result reveal"><p class="big">−8<small>kg</small></p><figcaption data-i18n="r.1">“Twelve weeks of Starter plan. I finally like mornings.” <b>— Hana, 29</b></figcaption></figure>
+          <figure class="result reveal"><p class="big">+40<small>kg</small></p><figcaption data-i18n="r.2">“My deadlift went from 60 to 100 kg in six months.” <b>— Faisal, 34</b></figcaption></figure>
+          <figure class="result reveal"><p class="big">5<small>km</small></p><figcaption data-i18n="r.3">“First 5K run without stopping, after HIIT twice a week.” <b>— Maya, 41</b></figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- VISIT -->
+    <section class="section visit" id="visit">
+      <div class="wrap visit-grid">
+        <div class="reveal">
+          <p class="kicker" data-i18n="v.kicker">06 · Visit</p>
+          <h2 data-i18n="v.title">Your first week is on us.</h2>
+          <a class="btn btn-lime wa-link" data-wa="trial" href="https://wa.me/971558910354" target="_blank" rel="noopener" data-i18n="hero.cta1">Start 7-day free trial</a>
+        </div>
+        <dl class="info reveal">
+          <div><dt data-i18n="v.addrL">Find us</dt><dd data-i18n="v.addr">Warehouse 12, Al Quoz Industrial 3, Dubai</dd></div>
+          <div><dt data-i18n="v.hoursL">Hours</dt><dd data-i18n="v.hours">Mon–Sat 6am–11pm · Sun 8am–8pm</dd></div>
+          <div><dt data-i18n="v.waL">WhatsApp</dt><dd><a class="wa-num" href="https://wa.me/971558910354" target="_blank" rel="noopener"><bdi dir="ltr">+971 55 891 0354</bdi></a></dd></div>
+          <div><dt data-i18n="v.parkL">Parking</dt><dd data-i18n="v.park">Free, right outside the door</dd></div>
+        </dl>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span class="logo logo-small"><span class="logo-en">QUWWA</span><span class="logo-ar" lang="ar">قوّة</span></span>
+      <p data-i18n="footer">Website by KWG.</p>
+    </div>
+  </footer>
+
+  <script>
+// QUWWA Gym — language switch, timetable, WhatsApp booking, coach tilt
+(function () {
+  const WA = "971558910354"; // WhatsApp number for bookings (digits only, with country code)
+
+  const AR = {
+    "skip": "تخطَّ إلى المحتوى",
+    "nav.classes": "الحصص", "nav.plans": "الباقات", "nav.coaches": "المدربون", "nav.visit": "زورونا", "nav.cta": "تجربة مجانية",
+    "hero.ghost": "قوّة",
+    "hero.kicker": "دبي · القوة واللياقة البدنية",
+    "hero.title": "القوّة<br><span class=\"hl\">تُبنى هنا.</span>",
+    "hero.lead": "حصص جماعية صغيرة بإشراف مدرب لكل المستويات. لم ترفع وزناً من قبل؟ ممتاز. مدربك يعرف اسمك وأرقامك وخطوتك التالية.",
+    "hero.cta1": "ابدأ تجربتك المجانية ٧ أيام",
+    "hero.cta2": "شاهد جدول الحصص",
+    "stat.1l": "مفتوح", "stat.1": "٦ص–١١م", "stat.2l": "حصة يومياً", "stat.3l": "الحد الأقصى للحصة",
+    "hero.tag": "الحصة الأولى مجاناً. بدون عقد.",
+    "m.1": "القوة", "m.2": "HIIT", "m.3": "الملاكمة", "m.4": "المرونة", "m.5": "التدريب الشخصي",
+    "types.kicker": "٠١ · ماذا ندرّب",
+    "types.title": "أربع طرق لتصبح أقوى",
+    "t.strength": "القوة", "t.strengthD": "سكوات وضغط ورفعة مميتة. تقنية بإشراف مدرب وبرنامج يتابع أرقامك.",
+    "t.hiit": "HIIT", "t.hiitD": "فترات قصيرة وقوية على الدراجات والزلاجات وآلات التجديف. ستتعرّق، وستبتسم بعدها.",
+    "t.boxing": "الملاكمة", "t.boxingD": "قفازات وأكياس وحركة قدمين. تعلّم تركيبات لكمات حقيقية دون أن تتلقى ضربة.",
+    "t.m60": "٦٠ دقيقة", "t.m45": "٤٥ دقيقة", "t.m50": "٥٠ دقيقة",
+    "t.mobility": "المرونة", "t.mobilityD": "تمارين إطالة ومفاصل لتتحرك أفضل وتتعافى أسرع وترفع أكثر.",
+    "tt.kicker": "٠٢ · جدول الحصص",
+    "tt.title": "اختر حصتك. واحجزها عبر واتساب.",
+    "plans.kicker": "٠٣ · الباقات",
+    "plans.title": "أسعار بسيطة. بدون رسوم تسجيل.",
+    "p.trial": "تجربة مجانية", "p.trialU": "درهم · ٧ أيام",
+    "p.trial1": "أي حصة طوال الأسبوع", "p.trial2": "جلسة تعارف مع مدرب", "p.trial3": "بدون بطاقة دفع",
+    "p.cta": "احجز عبر واتساب",
+    "p.starter": "البداية", "p.month": "درهم / شهرياً",
+    "p.starter1": "٨ حصص شهرياً", "p.starter2": "تقييم للتقدم كل ٤ أسابيع", "p.starter3": "صالة مفتوحة في عطلة نهاية الأسبوع",
+    "p.popular": "الأكثر طلباً", "p.unlimited": "غير محدودة",
+    "p.unl1": "حصص غير محدودة", "p.unl2": "برنامج شخصي في التطبيق", "p.unl3": "صالة مفتوحة يومياً", "p.unl4": "جلسة تدريب شخصي مجانية شهرياً",
+    "p.pt": "تدريب شخصي", "p.from": "يبدأ من", "p.session": "درهم / الجلسة",
+    "p.pt1": "تدريب فردي، ٦٠ دقيقة", "p.pt2": "باقة ١٠ جلسات بـ ٢٬٢٠٠ درهم", "p.pt3": "إرشادات غذائية مشمولة",
+    "plans.note": "الأسعار بالدرهم الإماراتي وتشمل ضريبة القيمة المضافة. يمكنك تجميد اشتراكك في أي وقت أثناء السفر.",
+    "co.kicker": "٠٤ · المدربون",
+    "co.title": "الفريق الذي يقف في صفّك",
+    "co.1": "عمر حداد", "co.1d": "المدرب الرئيسي · القوة ورفع الأثقال",
+    "co.2": "سارة المنصوري", "co.2d": "HIIT واللياقة",
+    "co.3": "يوسف كريم", "co.3d": "الملاكمة",
+    "co.4": "لينا فرح", "co.4d": "المرونة والتعافي",
+    "r.kicker": "٠٥ · النتائج",
+    "r.title": "خطوات صغيرة. أرقام كبيرة.",
+    "r.note": "قصص أعضاء افتراضية لهذا الموقع التجريبي.",
+    "r.1": "«اثنا عشر أسبوعاً مع باقة البداية. أخيراً صرت أحب الصباح.» <b>— هنا، ٢٩</b>",
+    "r.2": "«رفعتي المميتة ارتفعت من ٦٠ إلى ١٠٠ كغ خلال ستة أشهر.» <b>— فيصل، ٣٤</b>",
+    "r.3": "«أول ٥ كم ركض دون توقف، بعد HIIT مرتين أسبوعياً.» <b>— مايا، ٤١</b>",
+    "v.kicker": "٠٦ · زورونا",
+    "v.title": "أسبوعك الأول علينا.",
+    "v.addrL": "موقعنا", "v.addr": "مستودع ١٢، القوز الصناعية ٣، دبي",
+    "v.hoursL": "الأوقات", "v.hours": "الاثنين–السبت ٦ص–١١م · الأحد ٨ص–٨م",
+    "v.waL": "واتساب",
+    "v.parkL": "المواقف", "v.park": "مجانية أمام الباب مباشرة",
+    "footer": "موقع من تصميم KWG."
+  };
+
+  // ---- Timetable data ----
+  const CLASSES = {
+    strength: { en: "Strength", ar: "القوة", coach: { en: "Omar", ar: "عمر" }, min: 60, level: "all" },
+    hiit:     { en: "HIIT", ar: "HIIT", coach: { en: "Sara", ar: "سارة" }, min: 45, level: "all" },
+    boxing:   { en: "Boxing", ar: "الملاكمة", coach: { en: "Yousef", ar: "يوسف" }, min: 50, level: "mid" },
+    mobility: { en: "Mobility", ar: "المرونة", coach: { en: "Lina", ar: "لينا" }, min: 45, level: "all" }
+  };
+  const A = [["06:00","hiit"],["07:15","strength"],["09:00","mobility"],["12:30","hiit"],["17:30","strength"],["18:45","boxing"],["20:00","hiit"],["21:00","mobility"]];
+  const B = [["06:00","strength"],["07:15","boxing"],["12:30","strength"],["17:30","hiit"],["18:45","strength"],["20:00","boxing"],["21:00","mobility"]];
+  const SAT = [["08:00","strength"],["09:15","hiit"],["10:30","boxing"],["12:00","mobility"],["17:00","hiit"]];
+  const SUN = [["09:00","mobility"],["10:15","strength"],["11:30","hiit"],["17:00","boxing"]];
+  const WEEK = [A, B, A, B, A, SAT, SUN]; // Mon..Sun
+  const DAYS = {
+    en: ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"],
+    enLong: ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
+    ar: ["الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت","الأحد"]
+  };
+  const UI = {
+    en: { all: "All levels", mid: "Intermediate", min: "min", left: (n) => n === 1 ? "1 spot left" : n + " spots left", book: "Book" },
+    ar: { all: "كل المستويات", mid: "مستوى متوسط", min: "دقيقة", left: (n) => n === 1 ? "باقي مكان واحد" : "باقي " + n + " أماكن", book: "احجز" }
+  };
+  const MSG = {
+    en: {
+      trial: "Hi QUWWA! I'd like to start the 7-day free trial.",
+      starter: "Hi QUWWA! I'd like to join the Starter plan (AED 450/month).",
+      unlimited: "Hi QUWWA! I'd like to join the Unlimited plan (AED 650/month).",
+      pt: "Hi QUWWA! I'd like to book a personal training session.",
+      cls: (c, coach, day, time) => `Hi QUWWA! I'd like to book ${c} with ${coach} on ${day} at ${time}.`
+    },
+    ar: {
+      trial: "مرحباً قوّة! أرغب في بدء التجربة المجانية لمدة ٧ أيام.",
+      starter: "مرحباً قوّة! أرغب في الاشتراك في باقة البداية (٤٥٠ درهم شهرياً).",
+      unlimited: "مرحباً قوّة! أرغب في الاشتراك في الباقة غير المحدودة (٦٥٠ درهم شهرياً).",
+      pt: "مرحباً قوّة! أرغب في حجز جلسة تدريب شخصي.",
+      cls: (c, coach, day, time) => `مرحباً قوّة! أرغب في حجز حصة ${c} مع ${coach} يوم ${day} الساعة ${time}.`
+    }
+  };
+  const waUrl = (text) => `https://wa.me/${WA}?text=${encodeURIComponent(text)}`;
+
+  // ---- i18n ----
+  const root = document.documentElement;
+  root.classList.add("js");
+  const nodes = document.querySelectorAll("[data-i18n]");
+  const EN = {};
+  nodes.forEach((el) => { EN[el.dataset.i18n] = el.innerHTML; });
+  const toggle = document.getElementById("lang-toggle");
+  const META = {
+    en: { title: document.title, toggle: "عربي", toggleLang: "ar", label: "اقرأ بالعربية" },
+    ar: { title: "قوّة · القوة تُبنى هنا", toggle: "English", toggleLang: "en", label: "Read in English" }
+  };
+  let lang = "en";
+  let day = (new Date().getDay() + 6) % 7; // today, Mon = 0
+
+  function store(v) { try { localStorage.setItem("quwwa-lang", v); } catch (e) {} }
+  function stored() { try { return localStorage.getItem("quwwa-lang"); } catch (e) { return null; } }
+
+  function setLang(next) {
+    lang = next;
+    const dict = lang === "ar" ? AR : EN;
+    nodes.forEach((el) => { const v = dict[el.dataset.i18n]; if (v != null) el.innerHTML = v; });
+    root.lang = lang;
+    root.dir = lang === "ar" ? "rtl" : "ltr";
+    const m = META[lang];
+    document.title = m.title;
+    toggle.textContent = m.toggle;
+    toggle.lang = m.toggleLang;
+    toggle.setAttribute("aria-label", m.label);
+    document.querySelectorAll(".wa-link").forEach((a) => { a.href = waUrl(MSG[lang][a.dataset.wa]); });
+    renderDays();
+    renderSlots();
+  }
+
+  // ---- Timetable ----
+  const daysEl = document.getElementById("days");
+  const slotsEl = document.getElementById("slots");
+
+  function renderDays() {
+    daysEl.innerHTML = "";
+    DAYS.en.forEach((_, i) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "day";
+      b.setAttribute("role", "tab");
+      b.setAttribute("aria-selected", String(i === day));
+      b.innerHTML = `${lang === "ar" ? DAYS.ar[i] : DAYS.en[i]}<small>${WEEK[i].length} ${lang === "ar" ? "حصص" : "classes"}</small>`;
+      b.addEventListener("click", () => { day = i; renderDays(); renderSlots(); });
+      daysEl.appendChild(b);
+    });
+  }
+
+  function renderSlots() {
+    const ui = UI[lang];
+    slotsEl.innerHTML = "";
+    WEEK[day].forEach(([time, key], i) => {
+      const c = CLASSES[key];
+      const left = ((i * 5 + day * 3 + 2) % 11) + 1;
+      const name = c[lang];
+      const coach = c.coach[lang];
+      const dayName = lang === "ar" ? DAYS.ar[day] : DAYS.enLong[day];
+      const li = document.createElement("li");
+      li.className = "slot";
+      li.innerHTML =
+        `<span class="slot-time">${time}</span>` +
+        `<span class="slot-name">${name}</span>` +
+        `<span class="slot-info"><span>${coach}</span><span>${c.min} ${ui.min}</span><span>${ui[c.level]}</span><span class="spots${left <= 3 ? " low" : ""}">${ui.left(left)}</span></span>` +
+        `<a class="btn btn-lime btn-sm" href="${waUrl(MSG[lang].cls(name, coach, dayName, time))}" target="_blank" rel="noopener">${ui.book}</a>`;
+      slotsEl.appendChild(li);
+    });
+  }
+
+  toggle.addEventListener("click", () => { const n = lang === "ar" ? "en" : "ar"; setLang(n); store(n); });
+  const initial = stored() || ((navigator.language || "").toLowerCase().startsWith("ar") ? "ar" : "en");
+  setLang(initial === "ar" ? "ar" : "en");
+
+  // ---- Scroll reveal ----
+  const items = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+    }, { threshold: 0.1 });
+    items.forEach((el) => io.observe(el));
+  } else {
+    items.forEach((el) => el.classList.add("in"));
+  }
+
+  // ---- Coach card tilt (mouse only, respects reduced motion) ----
+  const fine = window.matchMedia("(pointer: fine)").matches;
+  const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (fine && !still) {
+    document.querySelectorAll(".coach").forEach((card) => {
+      card.addEventListener("pointermove", (e) => {
+        const r = card.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5;
+        const y = (e.clientY - r.top) / r.height - 0.5;
+        card.style.transform = `perspective(700px) rotateY(${x * 10}deg) rotateX(${-y * 10}deg)`;
+      });
+      card.addEventListener("pointerleave", () => { card.style.transform = ""; });
+    });
+  }
+})();
+
+</script>
+
+</body></html>

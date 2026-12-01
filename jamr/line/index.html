@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#EFE3CC">
+  <title>Get in line · JAMR</title>
+  <meta name="description" content="No table yet? Join the JAMR waitlist from your phone. We'll buzz you when your table is ready.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23C8402A'/%3E%3Cpath d='M32 12c5 9 12 13 12 23a12 12 0 0 1-24 0c0-6 3-9 5-13 2 4 3 5 5 5-2-5 0-10 2-15z' fill='%23F3E6CC'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="line.css">
+<link rel="stylesheet" href="../fonts/fonts.css">
+</head>
+<body class="line-page" data-state="loading">
+  <header class="line-header">
+    <a class="logo" href="../" aria-label="JAMR home">
+      <span class="stamp" aria-hidden="true">ج</span>
+      <span class="logo-text"><span class="logo-en">Jamr</span><span class="logo-sub" data-i18n="logo.sub">family grill · since 1998</span></span>
+    </a>
+    <button class="lang" id="lang-toggle" type="button" lang="ar" aria-label="اقرأ بالعربية">عربي</button>
+  </header>
+
+  <main class="line-main" id="main">
+    <p class="demo-banner" id="demo-banner" hidden data-i18n="demo.banner">Demo mode: nothing is sent to the restaurant.</p>
+
+    <!-- 1 · JOIN -->
+    <section class="panel" data-panel="join" aria-labelledby="join-title">
+      <p class="hand" data-i18n="join.hello">No table yet? No problem.</p>
+      <h1 id="join-title" data-i18n="join.title">Get in line</h1>
+      <p class="intro" data-i18n="join.intro">Leave your name and go for a walk. We'll buzz this phone when your table is ready.</p>
+      <p class="queue-now" id="queue-now"></p>
+
+      <form class="ticket join-ticket" id="join-form" novalidate>
+        <div class="row">
+          <label for="g-name" data-i18n="join.name">Your name</label>
+          <input id="g-name" name="name" type="text" autocomplete="given-name" maxlength="40" required>
+        </div>
+        <div class="row">
+          <span class="label" id="g-party-label" data-i18n="join.party">How many of you?</span>
+          <div class="party" role="radiogroup" aria-labelledby="g-party-label" id="g-party"></div>
+        </div>
+        <fieldset class="row">
+          <legend data-i18n="join.seat">Where would you like to sit?</legend>
+          <div class="choices">
+            <label><input type="radio" name="seat" value="any" checked><span data-i18n="seat.any">Wherever's first</span></label>
+            <label><input type="radio" name="seat" value="inside"><span data-i18n="seat.inside">Inside</span></label>
+            <label><input type="radio" name="seat" value="terrace"><span data-i18n="seat.terrace">Terrace</span></label>
+            <label><input type="radio" name="seat" value="grill"><span data-i18n="seat.grill">By the grill</span></label>
+          </div>
+        </fieldset>
+        <p class="form-error" id="join-error" role="alert" hidden></p>
+        <button class="btn btn-full" type="submit" id="join-btn" data-i18n="join.btn">Join the line</button>
+      </form>
+    </section>
+
+    <!-- 2 · WAITING -->
+    <section class="panel" data-panel="waiting" aria-live="polite">
+      <article class="ticket wait-ticket">
+        <div class="wait-top">
+          <p class="hi"><span data-i18n="wait.hi">Hi</span> <b id="w-name"></b></p>
+          <p class="ticket-no"><span data-i18n="wait.no">No.</span> <b id="w-no"></b></p>
+        </div>
+        <p class="place-label" id="w-place-label" data-i18n="wait.youre">You're</p>
+        <p class="place"><b id="w-place"></b><sup id="w-suffix"></sup></p>
+        <p class="place-sub" id="w-place-sub" data-i18n="wait.inline">in line</p>
+        <p class="eta"><span data-i18n="wait.about">About</span> <b id="w-min"></b> <span data-i18n="wait.min">minutes</span></p>
+        <p class="party-line" id="w-party"></p>
+        <div class="tear" aria-hidden="true"></div>
+        <p class="keep" data-i18n="wait.keep">Keep this page open. We'll buzz this phone when your table is ready, and your screen will stay awake.</p>
+        <p class="hand pulse-note" data-i18n="wait.live">● live — your place updates by itself</p>
+        <div class="wait-actions">
+          <a class="text-link" href="../#menu" data-i18n="wait.menu">Read the menu while you wait</a>
+          <button class="text-link leave" type="button" id="leave-btn" data-i18n="wait.leave">Leave the line</button>
+        </div>
+        <button class="btn btn-ghost demo-only" type="button" id="demo-call" hidden data-i18n="demo.call">Demo: call my table</button>
+      </article>
+    </section>
+
+    <!-- 3 · CALLED -->
+    <section class="panel ready" data-panel="notified" aria-live="assertive">
+      <h1 data-i18n="ready.title">Your table is ready!</h1>
+      <p class="ready-sub"><span data-i18n="ready.come">Come to the host stand.</span> <span data-i18n="wait.no">No.</span> <b id="r-no"></b> · <span id="r-name"></span></p>
+      <p class="countdown" id="r-count" aria-label="time left">5:00</p>
+      <p class="count-label" id="r-count-label" data-i18n="ready.left">left to claim your table</p>
+      <div class="ready-actions">
+        <button class="btn btn-full btn-saffron" type="button" id="here-btn" data-i18n="ready.here">I'm at my table</button>
+        <button class="btn btn-full btn-light" type="button" id="omw-btn" data-i18n="ready.omw">I'm on my way</button>
+      </div>
+      <p class="hand omw-done" id="omw-done" hidden data-i18n="ready.omwDone">Great — we'll keep it warm for you.</p>
+      <p class="buzz-hint" id="buzz-hint" data-i18n="ready.buzzHint">Your phone will keep buzzing until you tap a button.</p>
+    </section>
+
+    <!-- 4 · DONE -->
+    <section class="panel" data-panel="done">
+      <h1 id="d-title"></h1>
+      <p class="intro" id="d-body"></p>
+      <button class="btn" type="button" id="again-btn" data-i18n="done.again">Join the line again</button>
+    </section>
+
+    <section class="panel" data-panel="loading"><p class="intro" data-i18n="loading">One moment…</p></section>
+  </main>
+
+  <footer class="line-footer"><p data-i18n="footer">Website by KWG.</p></footer>
+
+  <script src="vendor/supabase-2.45.4.js"></script>
+  <script src="config.js"></script>
+  <script src="backend.js"></script>
+  <script src="line.js"></script>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Door sign · JAMR</title>
+  <style>
+    :root { --paper: #EFE3CC; --paper-2: #FBF7EF; --ink: #2B231E; --ink-soft: #5B4E44; --tomato: #C8402A; --saffron: #E3A72F; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #CDBA97; color: var(--ink); font: 400 16px/1.5 "Bricolage Grotesque", system-ui, sans-serif; display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 18px; padding: 24px 16px 40px; }
+    .ar { font-family: "Noto Kufi Arabic", sans-serif; direction: rtl; }
+    .tools { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: center; max-width: 560px; text-align: center; font-size: .9rem; }
+    .tools button { font: 600 1rem/1 inherit; font-family: inherit; background: var(--tomato); color: var(--paper-2); border: 2px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); padding: 12px 20px; cursor: pointer; }
+    .tools code { background: var(--paper-2); padding: 2px 6px; word-break: break-all; }
+
+    /* the sign: A5 portrait */
+    .sign { width: 148mm; max-width: 100%; aspect-ratio: 148 / 210; background: var(--paper); position: relative; overflow: hidden; padding: 9% 8% 7%; display: flex; flex-direction: column; align-items: center; text-align: center; box-shadow: 0 20px 40px -20px rgb(0 0 0 / .5);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .27 0 0 0 0 .18 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+    .sign::after { content: ""; position: absolute; inset: 3.5%; border: 2px solid var(--ink); pointer-events: none; }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .stamp { width: 40px; height: 40px; border-radius: 50%; background: var(--tomato); color: var(--paper-2); display: grid; place-items: center; font: 800 1.3rem/1 "Noto Kufi Arabic", sans-serif; rotate: -8deg; box-shadow: 0 0 0 3px var(--paper), 0 0 0 5px var(--tomato); }
+    .brand b { font: 800 1.6rem/1 "Bricolage Grotesque", sans-serif; letter-spacing: -.03em; }
+    .no-table { margin: 6% 0 0; font-weight: 600; color: var(--tomato); font-size: 1.05rem; }
+    .no-table .ar { display: block; font-size: .95rem; }
+    h1 { margin: 2% 0 0; font: 800 clamp(1.9rem, 7vw, 2.6rem)/1 "Bricolage Grotesque", sans-serif; letter-spacing: -.03em; }
+    h1.ar { font: 800 clamp(1.5rem, 5.5vw, 2rem)/1.4 "Noto Kufi Arabic", sans-serif; letter-spacing: 0; margin-top: 1%; }
+    .qr-card { position: relative; margin-top: 6%; background: #fff; padding: 4%; width: 52%; rotate: -1.5deg; box-shadow: 0 10px 18px -12px rgb(0 0 0 / .6); }
+    .qr-card::before { content: ""; position: absolute; top: -10px; left: 50%; width: 64px; height: 20px; translate: -50% 0; background: rgb(227 210 170 / .9); rotate: 3deg; }
+    .qr-card svg { width: 100%; height: auto; display: block; }
+    .steps { list-style: none; margin: 7% 0 0; padding: 0; display: grid; gap: 6px; width: 100%; font-size: .82rem; text-align: start; }
+    .steps li { display: grid; grid-template-columns: 26px 1fr 1fr; gap: 10px; align-items: center; border-block-start: 1px dashed rgb(43 35 30 / .35); padding-top: 6px; }
+    .steps .n { width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--ink); display: grid; place-items: center; font-weight: 800; font-size: .8rem; }
+    .steps .ar { text-align: right; font-size: .78rem; }
+    .foot { margin-top: auto; font-size: .72rem; color: var(--ink-soft); }
+    .foot .ar { display: block; }
+
+    @page { size: A5 portrait; margin: 0; }
+    @media print {
+      body { background: none; padding: 0; }
+      .tools { display: none; }
+      .sign { width: 148mm; height: 210mm; box-shadow: none; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23C8402A'/%3E%3Cpath d='M32 12c5 9 12 13 12 23a12 12 0 0 1-24 0c0-6 3-9 5-13 2 4 3 5 5 5-2-5 0-10 2-15z' fill='%23F3E6CC'/%3E%3C/svg%3E">
+</head>
+<body>
+  <div class="tools">
+    <button type="button" onclick="window.print()">Print this sign (A5)</button>
+    <span>QR opens: <code id="url-text"></code></span>
+  </div>
+
+  <article class="sign">
+    <div class="brand"><span class="stamp" aria-hidden="true">ج</span><b>Jamr</b></div>
+    <p class="no-table">No table yet? <span class="ar">لا توجد طاولة بعد؟</span></p>
+    <h1>Scan to get in line</h1>
+    <h1 class="ar" lang="ar">امسح الرمز للانضمام إلى الدور</h1>
+    <div class="qr-card" id="qr" role="img" aria-label="QR code to join the JAMR waitlist"></div>
+    <ol class="steps">
+      <li><span class="n">1</span><span>Point your camera at the code</span><span class="ar" lang="ar">وجّه كاميرا هاتفك نحو الرمز</span></li>
+      <li><span class="n">2</span><span>Add your name and party size</span><span class="ar" lang="ar">اكتب اسمك وعدد الأشخاص</span></li>
+      <li><span class="n">3</span><span>Go for a walk — we'll buzz your phone</span><span class="ar" lang="ar">تمشَّ قليلاً — وسنُنبّه هاتفك</span></li>
+    </ol>
+    <p class="foot">No phone? Tell the host and we'll add you. <span class="ar" lang="ar">لا يوجد هاتف؟ أخبر موظف الاستقبال وسنضيفك.</span></p>
+  </article>
+
+  <script src="vendor/qrcode-generator-1.4.4.js"></script>
+  <script>
+    (function () {
+      // The QR points at the guest page next to this file, or at ?url=… if given.
+      const given = new URLSearchParams(location.search).get("url");
+      const url = given || new URL("./", location.href).href;
+      document.getElementById("url-text").textContent = url;
+      try {
+        const qr = qrcode(0, "M");
+        qr.addData(url);
+        qr.make();
+        document.getElementById("qr").innerHTML = qr.createSvgTag({ cellSize: 8, margin: 0, scalable: true });
+      } catch (e) {
+        document.getElementById("qr").textContent = url;
+      }
+    })();
+  </script>
+</body>
+</html>
