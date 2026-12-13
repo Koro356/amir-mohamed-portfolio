@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ROSÉ Café · Specialty coffee &amp; sweet things</title>
+  <meta name="description" content="ROSÉ Café: specialty coffee, iced lattes, matcha, fresh pastries and cakes. A concept website by KWG.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23762F43'/%3E%3Cpath d='M32 46c-9-6-12-12-9-17 2-3 6-3 9 0 3-3 7-3 9 0 3 5 0 11-9 17z' fill='%23F7EEE9'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Playfair+Display:wght@700&family=Poppins:wght@400;500&family=Tajawal:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="logo" href="#top" aria-label="ROSÉ Café home">ROSÉ<span class="logo-sub">café</span></a>
+      <nav aria-label="Main">
+        <a href="#menu" data-i18n="nav.menu">Menu</a>
+        <a href="#story" data-i18n="nav.story">Our story</a>
+        <a href="#visit" data-i18n="nav.visit">Visit</a>
+      </nav>
+      <button class="lang" id="lang-toggle" type="button" lang="ar" aria-label="اقرأ بالعربية">عربي</button>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero" id="top">
+      <div class="wrap hero-grid">
+        <div class="hero-text reveal">
+          <p class="eyebrow" data-i18n="hero.eyebrow">Specialty coffee · Pastries · Desserts</p>
+          <h1 data-i18n="hero.title">Where great taste meets <em>beautiful design.</em></h1>
+          <p class="lead" data-i18n="hero.lead">Hand-crafted coffee, silky matcha and cakes baked every morning, served in a café made for slow, pretty moments.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="#menu" data-i18n="hero.cta1">See the menu</a>
+            <a class="btn btn-ghost" href="#visit" data-i18n="hero.cta2">Visit us</a>
+          </div>
+        </div>
+
+        <div class="hero-art" aria-hidden="true">
+          <div class="blob"></div>
+          <span class="petal p1"></span><span class="petal p2"></span><span class="petal p3"></span><span class="petal p4"></span>
+          <svg class="latte" viewBox="0 0 400 400">
+            <circle cx="200" cy="200" r="178" fill="#FBF5F1" stroke="#B77B83" stroke-width="2"/>
+            <circle cx="200" cy="200" r="150" fill="none" stroke="#D9A6AD" stroke-width="1.5" stroke-dasharray="2 7" stroke-linecap="round"/>
+            <rect x="300" y="182" width="72" height="36" rx="18" fill="#FFFDFB" stroke="#B77B83" stroke-width="2"/>
+            <circle cx="200" cy="200" r="122" fill="#FFFDFB" stroke="#B77B83" stroke-width="2"/>
+            <circle cx="200" cy="200" r="104" fill="#B9825F"/>
+            <circle cx="200" cy="200" r="104" fill="url(#crema)"/>
+            <!-- latte art: a round rose in milk foam -->
+            <g class="rose-art">
+              <g fill="#FBF0E6" stroke="#E2C2B4" stroke-width="1.5"><circle cx="200.0" cy="156.0" r="24"/><circle cx="234.6" cy="176.0" r="24"/><circle cx="234.6" cy="216.0" r="24"/><circle cx="200.0" cy="236.0" r="24"/><circle cx="165.4" cy="216.0" r="24"/><circle cx="165.4" cy="176.0" r="24"/></g>
+              <g fill="#F7DCD8" stroke="#E2B9B8" stroke-width="1.5"><circle cx="214.1" cy="176.6" r="18"/><circle cx="222.8" cy="203.4" r="18"/><circle cx="200.0" cy="220.0" r="18"/><circle cx="177.2" cy="203.4" r="18"/><circle cx="185.9" cy="176.6" r="18"/></g>
+              <circle cx="200" cy="196" r="20" fill="#EFC6C8" stroke="#E2B9B8" stroke-width="1.5"/>
+              <path d="M200 196m-3 0a3 3 0 1 1 6 0a7 7 0 1 1-14 0a11 11 0 1 1 22 0a15 15 0 1 1-30 0" fill="none" stroke="#C48A93" stroke-width="2" stroke-linecap="round"/>
+            </g>
+            <defs>
+              <radialGradient id="crema" cx="50%" cy="45%" r="55%">
+                <stop offset="0" stop-color="#C99572" stop-opacity="0"/>
+                <stop offset="1" stop-color="#7A4A35" stop-opacity=".55"/>
+              </radialGradient>
+            </defs>
+          </svg>
+          <p class="hero-note" data-i18n="hero.note">Rosé Latte · our signature</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- MENU -->
+    <section class="section menu" id="menu">
+      <div class="wrap">
+       <div class="menu-sheet">
+        <header class="section-head reveal">
+          <p class="eyebrow" data-i18n="menu.eyebrow">Made to order</p>
+          <h2 data-i18n="menu.title">The menu</h2>
+          <p data-i18n="menu.lead">Small batches, seasonal beans and everything baked in-house.</p>
+        </header>
+
+        <div class="menu-grid">
+          <article class="menu-card reveal">
+            <div class="icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48"><path d="M10 20h24v8a12 12 0 0 1-24 0z"/><path d="M34 22h3a5 5 0 0 1 0 10h-4"/><path d="M8 44h30"/><path d="M17 6c-2 3 2 5 0 8M23 6c-2 3 2 5 0 8M29 6c-2 3 2 5 0 8"/></svg>
+            </div>
+            <h3 data-i18n="c.coffee">Coffee</h3>
+            <ul>
+              <li><div class="item-row"><strong data-i18n="i.13">Espresso</strong><span class="dots" aria-hidden="true"></span><b class="price">16</b></div><span data-i18n="i.13d">Single origin, sweet and syrupy.</span></li>
+              <li><div class="item-row"><strong data-i18n="i.14">Cappuccino</strong><span class="dots" aria-hidden="true"></span><b class="price">22</b></div><span data-i18n="i.14d">Espresso, steamed milk and a deep cap of foam.</span></li>
+              <li><div class="item-row"><strong data-i18n="i.2">Flat White</strong><span class="dots" aria-hidden="true"></span><b class="price">24</b></div><span data-i18n="i.2d">Double ristretto, velvety micro-foam.</span></li>
+              <li><div class="item-row"><strong data-i18n="i.3">Spanish Latte</strong><span class="dots" aria-hidden="true"></span><b class="price">26</b></div><span data-i18n="i.3d">Sweet condensed milk, bold espresso.</span></li>
+              <li><div class="item-row"><strong data-i18n="i.1">Rosé Latte</strong><span class="dots" aria-hidden="true"></span><b class="price">28</b></div><span data-i18n="i.1d">Espresso, steamed milk and a touch of rose.</span></li>
+            </ul>
+          </article>
+
+          <article class="menu-card reveal">
+            <div class="icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48"><path d="M11 12h26l-3 30H14z"/><path d="M28 12l5-9h4"/><rect x="16" y="20" width="7" height="7" rx="1.5"/><rect x="24" y="26" width="7" height="7" rx="1.5"/><path d="M12.5 24h23"/></svg>
+            </div>
+            <h3 data-i18n="c.iced">Iced</h3>
+            <ul>
+              <li><div class="item-row"><strong data-i18n="i.15">Iced Americano</strong><span class="dots" aria-hidden="true"></span><b class="price">20</b></div><span data-i18n="i.15d">Espresso over cold water and ice.</span></li>
+              <li><div class="item-row"><strong data-i18n="i.6">Cold Brew</strong><span class="dots" aria-hidden="true"></span><b class="price">24</b></div><span data-i18n="i.6d">Steeped for 18 hours, smooth and bright.</span></li>
+              <li><div class="item-row"><strong data-i18n="i.16">Iced Spanish Latte</strong><span class="dots" aria-hidden="true"></span><b class="price">26</b></div><span data-i18n="i.16d">Condensed milk, cold milk, espresso.</span></li>
+              <li><div class="item-row"><strong data-i18n="i.5">Iced Caramel Macchiato</strong><span class="dots" aria-hidden="true"></span><b class="price">28</b></div><span data-i18n="i.5d">Vanilla milk, espresso, caramel drizzle.</span></li>
+              <li><div class="item-row"><strong data-i18n="i.4">Iced Rose Latte</strong><span class="dots" aria-hidden="true"></span><b class="price">30</b></div><span data-i18n="i.4d">Our signature, poured over ice.</span></li>
+            </ul>
+          </article>
+
+          <article class="menu-card reveal">
+            <div class="icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48"><path d="M6 24h36a18 18 0 0 1-36 0z"/><path d="M16 42h16"/><path d="M33 4l-6 16M37 6l-8 15M29 3l-4 17"/><path d="M14 24c3-3 7-3 10 0s7 3 10 0"/></svg>
+            </div>
+            <h3 data-i18n="c.matcha">Matcha</h3>
+            <ul>
+              <li><div class="item-row"><strong data-i18n="i.7">Ceremonial Matcha Latte</strong><span class="dots" aria-hidden="true"></span><b class="price">30</b></div><span data-i18n="i.7d">Stone-ground Japanese matcha, oat milk.</span></li>
+              <li><div class="item-row"><strong data-i18n="i.17">Iced Matcha Latte</strong><span class="dots" aria-hidden="true"></span><b class="price">30</b></div><span data-i18n="i.17d">Ceremonial matcha shaken over ice.</span></li>
+              <li><div class="item-row"><strong data-i18n="i.18">Rose Matcha</strong><span class="dots" aria-hidden="true"></span><b class="price">34</b></div><span data-i18n="i.18d">Matcha, house rose syrup and milk.</span></li>
+              <li><div class="item-row"><strong data-i18n="i.8">Strawberry Matcha</strong><span class="dots" aria-hidden="true"></span><b class="price">34</b></div><span data-i18n="i.8d">Fresh strawberry purée under iced matcha.</span></li>
+              <li><div class="item-row"><strong data-i18n="i.9">Matcha Cloud</strong><span class="dots" aria-hidden="true"></span><b class="price">34</b></div><span data-i18n="i.9d">Iced milk topped with whipped matcha foam.</span></li>
+            </ul>
+          </article>
+
+          <article class="menu-card reveal">
+            <div class="icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48"><path d="M6 34c2-12 9-20 18-20s16 8 18 20c-4 2-8 2-10-1-2 3-6 4-8 4s-6-1-8-4c-2 3-6 3-10 1z"/><path d="M17 17l4 19M31 17l-4 19M24 14v23"/></svg>
+            </div>
+            <h3 data-i18n="c.sweet">Pastries &amp; cakes</h3>
+            <ul>
+              <li><div class="item-row"><strong data-i18n="i.10">Butter Croissant</strong><span class="dots" aria-hidden="true"></span><b class="price">14</b></div><span data-i18n="i.10d">Flaky, golden, baked at dawn.</span></li>
+              <li><div class="item-row"><strong data-i18n="i.19">Almond Croissant</strong><span class="dots" aria-hidden="true"></span><b class="price">18</b></div><span data-i18n="i.19d">Twice-baked with almond cream.</span></li>
+              <li><div class="item-row"><strong data-i18n="i.20">Pistachio Kunafa Croissant</strong><span class="dots" aria-hidden="true"></span><b class="price">24</b></div><span data-i18n="i.20d">Pistachio cream and crisp kataifi.</span></li>
+              <li><div class="item-row"><strong data-i18n="i.12">Raspberry Cheesecake</strong><span class="dots" aria-hidden="true"></span><b class="price">36</b></div><span data-i18n="i.12d">Baked vanilla cheesecake, raspberry coulis.</span></li>
+              <li><div class="item-row"><strong data-i18n="i.11">Pistachio Rose Cake</strong><span class="dots" aria-hidden="true"></span><b class="price">38</b></div><span data-i18n="i.11d">Pistachio sponge, rose cream, dried petals.</span></li>
+            </ul>
+          </article>
+        </div>
+        <p class="menu-note reveal" data-i18n="menu.note">Prices in UAE dirhams (AED), VAT included. Oat, almond or coconut milk +3.</p>
+       </div>
+      </div>
+    </section>
+
+    <!-- SIGNATURE -->
+    <section class="section signature" aria-labelledby="sig-title">
+      <div class="wrap sig-grid">
+        <div class="sig-art reveal" aria-hidden="true">
+          <svg viewBox="0 0 320 320">
+            <circle cx="160" cy="160" r="150" fill="#5E2536"/><circle cx="160" cy="160" r="138" fill="none" stroke="#D9BC94" stroke-width="1" opacity=".5"/>
+            <g class="steam" fill="none" stroke="#D9A6AD" stroke-width="4" stroke-linecap="round"><path d="M126 92c-8 10 8 16 0 28"/><path d="M160 84c-8 10 8 16 0 28"/><path d="M194 92c-8 10 8 16 0 28"/></g>
+            <ellipse cx="160" cy="252" rx="104" ry="18" fill="#B77B83"/>
+            <ellipse cx="160" cy="246" rx="104" ry="18" fill="#F7EEE9"/>
+            <path d="M226 160h12a26 26 0 0 1 0 52h-18" fill="none" stroke="#F7EEE9" stroke-width="12"/>
+            <path d="M88 140h144v40a72 72 0 0 1-144 0z" fill="#F7EEE9"/>
+            <ellipse cx="160" cy="140" rx="72" ry="14" fill="#D9A6AD"/>
+            <ellipse cx="160" cy="140" rx="60" ry="9" fill="#FBF0E6"/>
+            <path d="M160 147c-9-4-12-9-9-12 2-2 6-2 9 1 3-3 7-3 9-1 3 3 0 8-9 12z" fill="#D9A6AD"/>
+            <path d="M96 182c20 8 108 8 128 0" fill="none" stroke="#D9A6AD" stroke-width="3" opacity=".7"/>
+          </svg>
+        </div>
+        <div class="sig-text reveal">
+          <p class="eyebrow" data-i18n="sig.eyebrow">Our signature</p>
+          <h2 id="sig-title" data-i18n="sig.title">The Rosé Latte</h2>
+          <p data-i18n="sig.body">Double espresso, our house rose syrup and silky milk, finished with latte art and a single dried petal. The drink our regulars order twice.</p>
+          <blockquote data-i18n="sig.quote">“Pretty enough to photograph, good enough to forget your phone.”</blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- STORY -->
+    <section class="section story" id="story">
+      <div class="wrap story-grid">
+        <div class="story-text reveal">
+          <p class="eyebrow" data-i18n="story.eyebrow">Since day one</p>
+          <h2 data-i18n="story.title">Our story</h2>
+          <p data-i18n="story.body">ROSÉ started with a simple idea: a coffee shop should feel as good as it tastes. We work with specialty roasters, bake in small batches every morning, and filled the room with soft light, velvet chairs and fresh flowers, so you can stay a while.</p>
+        </div>
+        <ul class="values">
+          <li class="reveal"><span class="num">01</span><h3 data-i18n="v.1">Specialty beans</h3><p data-i18n="v.1d">Seasonal single origins, roasted for sweetness.</p></li>
+          <li class="reveal"><span class="num">02</span><h3 data-i18n="v.2">Baked every morning</h3><p data-i18n="v.2d">Croissants and cakes made in-house, daily.</p></li>
+          <li class="reveal"><span class="num">03</span><h3 data-i18n="v.3">A place to slow down</h3><p data-i18n="v.3d">Quiet corners for studying, meeting, or simply being.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- VISIT -->
+    <section class="section visit" id="visit">
+      <div class="wrap visit-grid">
+        <div class="arch reveal">
+          <p class="eyebrow" data-i18n="visit.eyebrow">Open daily</p>
+          <p class="arch-hours" data-i18n="visit.hours">7 am – 11 pm</p>
+          <p class="arch-note" data-i18n="visit.note">Fresh pastries until they’re gone.</p>
+        </div>
+        <div class="visit-text reveal">
+          <h2 data-i18n="visit.title">Visit us</h2>
+          <dl>
+            <div><dt data-i18n="visit.addrL">Find us</dt><dd data-i18n="visit.addr">12 Blossom Street, Downtown</dd></div>
+            <div><dt data-i18n="visit.orderL">Order ahead</dt><dd data-i18n="visit.order">Send us a WhatsApp message on <a class="wa" href="https://wa.me/971558910354" target="_blank" rel="noopener"><bdi dir="ltr">+971 55 891 0354</bdi></a> and we’ll have it ready.</dd></div>
+            <div><dt data-i18n="visit.eventsL">Private events</dt><dd data-i18n="visit.events">Birthdays, bridal showers and small gatherings, up to 30 guests.</dd></div>
+          </dl>
+          <a class="btn btn-primary" href="#top" data-i18n="visit.cta">Follow us on Instagram</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span class="logo logo-small">ROSÉ<span class="logo-sub">café</span></span>
+      <p data-i18n="footer">Website by KWG.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

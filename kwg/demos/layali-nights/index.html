@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LAYALI · Three nights under the lanterns</title>
+  <meta name="description" content="LAYALI winter night market, Dubai Creek, 17–19 December: food, makers, live oud, DJ sets, workshops and an open-air cinema.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314123A'/%3E%3Cpath d='M32 8v6M24 18h16l4 6v20a12 12 0 0 1-24 0V24z' fill='none' stroke='%23F4B23E' stroke-width='3'/%3E%3Cpath d='M28 30a4 4 0 0 1 8 0v12h-8z' fill='%23F4B23E'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;600;800&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..900,50..100,1;1,9..144,300..900,50..100,1&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="logo" href="#top" aria-label="LAYALI home"><span class="logo-en">Layali</span><span class="logo-ar" lang="ar">ليالي</span></a>
+      <nav aria-label="Main">
+        <a href="#nights" data-i18n="nav.nights">The nights</a>
+        <a href="#tickets" data-i18n="nav.tickets">Tickets</a>
+        <a href="#workshops" data-i18n="nav.workshops">Workshops</a>
+        <a href="#makers" data-i18n="nav.makers">Food &amp; makers</a>
+        <a href="#visit" data-i18n="nav.visit">Visit</a>
+      </nav>
+      <button class="lang" id="lang-toggle" type="button" lang="ar" aria-label="اقرأ بالعربية">عربي</button>
+      <a class="btn btn-gold btn-sm header-cta" href="#tickets" data-i18n="cta.tickets">Get tickets</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero" id="top">
+      <div class="sky" aria-hidden="true"></div>
+      <div class="lanterns" aria-hidden="true">
+        <svg class="lantern l1" viewBox="0 0 60 130"><use href="#lantern" width="60" height="130"/></svg>
+        <svg class="lantern l2" viewBox="0 0 60 130"><use href="#lantern" width="60" height="130"/></svg>
+        <svg class="lantern l3" viewBox="0 0 60 130"><use href="#lantern" width="60" height="130"/></svg>
+        <svg class="lantern l4" viewBox="0 0 60 130"><use href="#lantern" width="60" height="130"/></svg>
+        <svg class="lantern l5" viewBox="0 0 60 130"><use href="#lantern" width="60" height="130"/></svg>
+      </div>
+      <div class="wrap hero-inner">
+        <p class="kicker" data-i18n="hero.kicker">Winter night market · Dubai Creek</p>
+        <h1><span data-i18n="hero.t1">Three nights</span><em data-i18n="hero.t2">under the lanterns.</em></h1>
+        <p class="dates" data-i18n="hero.dates">Thu 17 – Sat 19 December · 5pm till late</p>
+        <div class="countdown" id="countdown" aria-live="off">
+          <div><b id="cd-d">00</b><span data-i18n="cd.days">days</span></div>
+          <div><b id="cd-h">00</b><span data-i18n="cd.hours">hours</span></div>
+          <div><b id="cd-m">00</b><span data-i18n="cd.min">min</span></div>
+          <div><b id="cd-s">00</b><span data-i18n="cd.sec">sec</span></div>
+        </div>
+        <p class="cd-label" id="cd-label" data-i18n="cd.label">until the lanterns go up</p>
+        <div class="actions">
+          <a class="btn btn-gold" href="#tickets" data-i18n="cta.tickets">Get tickets</a>
+          <a class="btn btn-ghost" href="#nights" data-i18n="hero.lineup">See the line-up</a>
+        </div>
+      </div>
+      <div class="arches arches-moon" aria-hidden="true"></div>
+    </section>
+
+    <!-- NIGHTS -->
+    <section class="section nights" id="nights">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="kicker" data-i18n="nights.kicker">The line-up</p>
+          <h2 data-i18n="nights.title">Each night has its own <em>mood.</em></h2>
+        </header>
+        <div class="night-tabs" role="tablist" aria-label="Night" id="night-tabs"></div>
+        <div class="night-panel" id="night-panel" role="tabpanel"></div>
+      </div>
+      <div class="arches arches-ink" aria-hidden="true"></div>
+    </section>
+
+    <!-- TICKETS -->
+    <section class="section tickets" id="tickets">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="kicker" data-i18n="tk.kicker">Tickets</p>
+          <h2 data-i18n="tk.title">Pick your nights. <em>Bring your people.</em></h2>
+          <p data-i18n="tk.lead">Under-4s go free. Every ticket includes all music, the cinema and the makers' souk.</p>
+        </header>
+
+        <div class="tk-grid">
+          <div class="passes" id="passes" role="radiogroup" aria-label="Ticket type"></div>
+
+          <form class="order" id="order" novalidate>
+            <p class="order-title" data-i18n="tk.order">Your order</p>
+            <fieldset class="row" id="night-row">
+              <legend data-i18n="tk.which">Which night?</legend>
+              <div class="chips" id="night-chips"></div>
+            </fieldset>
+            <div class="row two">
+              <div>
+                <span class="label" id="ad-label" data-i18n="tk.adults">Adults</span>
+                <div class="stepper" role="group" aria-labelledby="ad-label"><button type="button" data-step="ad,-1" aria-label="−">−</button><output id="ad">2</output><button type="button" data-step="ad,1" aria-label="+">+</button></div>
+              </div>
+              <div>
+                <span class="label" id="kid-label" data-i18n="tk.kids">Kids 4–12</span>
+                <div class="stepper" role="group" aria-labelledby="kid-label"><button type="button" data-step="kid,-1" aria-label="−">−</button><output id="kid">0</output><button type="button" data-step="kid,1" aria-label="+">+</button></div>
+              </div>
+            </div>
+            <p class="total"><span data-i18n="tk.total">Total</span> <b id="total">AED 90</b></p>
+            <p class="msg" id="order-msg" aria-live="polite"></p>
+            <a class="btn btn-gold btn-full" id="order-send" href="https://wa.me/971558910354" target="_blank" rel="noopener" data-i18n="tk.send">Get tickets on WhatsApp</a>
+            <p class="fine" data-i18n="tk.fine">We reply with your QR tickets and payment link. Tickets are non-refundable but you can move them to another night up to 24 hours before.</p>
+          </form>
+        </div>
+      </div>
+      <div class="arches arches-moon" aria-hidden="true"></div>
+    </section>
+
+    <!-- WORKSHOPS -->
+    <section class="section workshops" id="workshops">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="kicker" data-i18n="ws.kicker">Workshops</p>
+          <h2 data-i18n="ws.title">Make something <em>to take home.</em></h2>
+          <p data-i18n="ws.lead">Small groups, every night. Materials included. A market ticket is needed too.</p>
+        </header>
+        <div class="ws-grid" id="ws-grid"></div>
+      </div>
+      <div class="arches arches-indigo" aria-hidden="true"></div>
+    </section>
+
+    <!-- MAKERS -->
+    <section class="section makers" id="makers">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="kicker" data-i18n="mk.kicker">Food &amp; makers</p>
+          <h2 data-i18n="mk.title">Forty stalls. <em>Come hungry.</em></h2>
+        </header>
+        <div class="filters" id="mk-filters" role="group" aria-label="Filter"></div>
+        <ul class="stalls" id="stalls"></ul>
+        <aside class="vendor">
+          <p><b data-i18n="vd.title">Have something to sell?</b> <span data-i18n="vd.body">Stall applications close on 8 December. Food trucks, makers and small brands welcome.</span></p>
+          <a class="btn btn-ghost" href="https://wa.me/971558910354?text=Hi%20LAYALI!%20I%27d%20like%20to%20apply%20for%20a%20stall." target="_blank" rel="noopener" data-i18n="vd.cta">Apply for a stall</a>
+        </aside>
+      </div>
+      <div class="arches arches-moon" aria-hidden="true"></div>
+    </section>
+
+    <!-- VISIT -->
+    <section class="section visit" id="visit">
+      <div class="wrap visit-grid">
+        <div>
+          <p class="kicker" data-i18n="v.kicker">Visit</p>
+          <h2 data-i18n="v.title">Find the <em>lanterns.</em></h2>
+          <dl class="info">
+            <div><dt data-i18n="v.whereL">Where</dt><dd data-i18n="v.where">The Lantern Grove, Dubai Creek waterfront, next to the abra station</dd></div>
+            <div><dt data-i18n="v.whenL">When</dt><dd data-i18n="v.when">17–19 December · gates 5pm · last entry 11pm · close 1am</dd></div>
+            <div><dt data-i18n="v.getL">Getting here</dt><dd data-i18n="v.get">Metro to Al Ghubaiba, then a 6-minute walk. Paid parking at the Creek car park; free shuttle every 15 minutes.</dd></div>
+            <div><dt data-i18n="v.waL">WhatsApp</dt><dd><a href="https://wa.me/971558910354" target="_blank" rel="noopener"><bdi dir="ltr">+971 55 891 0354</bdi></a></dd></div>
+          </dl>
+        </div>
+        <div class="faq" id="faq"></div>
+      </div>
+      <div class="arches arches-ink" aria-hidden="true"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span class="logo logo-small"><span class="logo-en">Layali</span><span class="logo-ar" lang="ar">ليالي</span></span>
+      <p data-i18n="footer">Website by KWG.</p>
+    </div>
+  </footer>
+
+  <!-- the lantern, drawn once and reused -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <radialGradient id="glow" cx="50%" cy="55%" r="55%"><stop offset="0" stop-color="#FFE3A3"/><stop offset=".6" stop-color="#F4B23E"/><stop offset="1" stop-color="#C8762A"/></radialGradient>
+      <symbol id="lantern" viewBox="0 0 60 130">
+        <line x1="30" y1="0" x2="30" y2="22" stroke="#F6F0E4" stroke-opacity=".35" stroke-width="1"/>
+        <circle cx="30" cy="25" r="3.5" fill="none" stroke="#F4B23E" stroke-width="2"/>
+        <path d="M18 34h24l6 10H12z" fill="#C8762A"/>
+        <path d="M12 44h36v40a18 18 0 0 1-36 0z" fill="url(#glow)"/>
+        <path d="M22 50a8 8 0 0 1 16 0v30H22z" fill="#FFF3D6" opacity=".7"/>
+        <g stroke="#7A3E14" stroke-width="1.5" fill="none" opacity=".55"><path d="M12 58h36M12 72h36M30 44v58"/></g>
+        <path d="M18 98h24l-6 10H24z" fill="#C8762A"/>
+        <path d="M30 108v10" stroke="#F4B23E" stroke-width="2"/>
+        <circle cx="30" cy="121" r="3" fill="#E04E5A"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+body {
+  margin: 0; background: var(--beige); color: var(--ink);
+  font: 400 1.0625rem/1.65 var(--font-body);
+  overflow-x: hidden;
+}
+html[lang="ar"] body { font-family: var(--font-body-ar); }
+h1, h2, h3 { font-family: var(--font-display); color: var(--wine); line-height: 1.08; margin: 0 0 .5em; font-weight: 600; }
+html[lang="ar"] :is(h1, h2, h3) { font-family: var(--font-display-ar); line-height: 1.35; }
+img, svg { max-width: 100%; display: block; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--wine); outline-offset: 3px; border-radius: 4px; }
+.skip-link { position: absolute; inset-inline-start: 1rem; top: -4rem; background: var(--wine); color: var(--cream); padding: .6rem 1rem; border-radius: 8px; z-index: 100; }
+.skip-link:focus { top: 1rem; }
+.visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

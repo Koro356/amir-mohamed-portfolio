@@ -1,0 +1,41 @@
+/* Hero letters */
+.hero-title .word { display: inline-block; white-space: nowrap; }
+.hero-title .char { display: inline-block; transition: transform .28s var(--ease); will-change: transform; }
+
+/* Draggable shapes */
+.shape {
+  --s: 100px;
+  position: absolute; width: var(--s); height: var(--s); pointer-events: auto; touch-action: none; cursor: grab;
+  translate: var(--dx, 0px) var(--dy, 0px); user-select: none; -webkit-user-select: none;
+}
+.shape.dragging { cursor: grabbing; }
+.shape--circle { border-radius: 50%; }
+.shape--blob { border-radius: 62% 38% 55% 45% / 48% 58% 42% 52%; }
+.shape--ring { border-radius: 50%; border: 14px solid rgb(110 21 39 / .22); background: transparent; }
+.shape--diamond { transform: rotate(45deg); border-radius: 14px; }
+.shape--half { height: calc(var(--s) / 2); border-radius: var(--s) var(--s) 0 0; }
+.shape--wine { background: rgb(110 21 39 / .2); }
+.shape--rose { background: rgb(155 58 76 / .3); }
+.shape--cream { background: var(--cream); }
+.shape--sand { background: var(--beige-deep); }
+.shape--line { border-color: rgb(110 21 39 / .22); }
+@media (max-width: 720px) { .shape { width: calc(var(--s) * .6); height: calc(var(--s) * .6); } .shape--half { height: calc(var(--s) * .3); } .shape--ring { border-width: 8px; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .shape { animation: float var(--dur, 10s) ease-in-out var(--delay, 0s) infinite alternate; }
+  .shape.dragging { animation-play-state: paused; }
+  @keyframes float { from { transform: translateY(-12px) rotate(-5deg); } to { transform: translateY(14px) rotate(7deg); } }
+  .shape--diamond { animation-name: float-diamond; }
+  @keyframes float-diamond { from { transform: translateY(-12px) rotate(40deg); } to { transform: translateY(14px) rotate(52deg); } }
+
+}
+
+
+/* Scroll reveals (only when JS marked motion as OK) */
+.motion-ok .reveal { opacity: 0; translate: 0 28px; transition: opacity .55s var(--ease), translate .55s var(--ease); transition-delay: calc(var(--i, 0) * 60ms); }
+.motion-ok .reveal.is-visible { opacity: 1; translate: 0 0; }
+.motion-ok .project-card.reveal { transition: opacity .55s var(--ease), translate .55s var(--ease), box-shadow .3s; transition-delay: 0s; }
+.motion-ok .service.reveal {
+  transition: opacity .55s var(--ease), translate .55s var(--ease), transform .35s var(--ease), background .35s;
+  transition-delay: calc(var(--i, 0) * 60ms), calc(var(--i, 0) * 60ms), 0s, 0s;
+}

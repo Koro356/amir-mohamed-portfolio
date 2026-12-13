@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600"><title>JAMR Grill — concept website and waitlist app</title>
+<style>
+.a{transform-box:fill-box;transform-origin:50% 100%}
+@media (prefers-reduced-motion:no-preference){
+  .flick{animation:flick 1.4s ease-in-out infinite alternate}
+  .ring{animation:ring 1.2s ease-in-out infinite}
+  .rise{animation:rise 3s ease-out infinite}
+  @keyframes flick{from{transform:scaleY(.86) skewX(-3deg)}to{transform:scaleY(1.06) skewX(3deg)}}
+  @keyframes ring{0%,60%,100%{transform:rotate(0)}70%{transform:rotate(-6deg)}80%{transform:rotate(6deg)}90%{transform:rotate(-3deg)}}
+  @keyframes rise{0%{transform:translateY(10px);opacity:0}40%{opacity:.7}100%{transform:translateY(-22px);opacity:0}}
+}
+</style>
+<rect width="800" height="600" fill="#EFE3CC"/>
+<path d="M0 470 L40 462 L70 470 L110 460 L150 468 L190 461 L230 470 L270 462 L310 469 L350 460 L390 468 L430 462 L470 470 L510 461 L550 469 L590 462 L630 470 L670 461 L710 468 L750 462 L800 469 V600 H0Z" fill="#2B231E"/>
+<g transform="translate(70 70) rotate(-4)">
+  <rect width="300" height="380" fill="#FBF7EF"/>
+  <rect x="96" y="-14" width="100" height="26" fill="#E3D3AF" opacity=".9"/>
+  <text x="26" y="62" font-family="Georgia, serif" font-weight="700" font-size="40" fill="#2B231E" textLength="200" lengthAdjust="spacingAndGlyphs">Today's menu</text>
+  <rect x="26" y="78" width="248" height="3" fill="#2B231E"/>
+  <g font-family="Georgia, serif" font-size="19" fill="#2B231E">
+    <text x="26" y="124">Hummus</text><text x="274" y="124" text-anchor="end">26</text>
+    <text x="26" y="164">Shish tawook</text><text x="274" y="164" text-anchor="end">62</text>
+    <text x="26" y="204">Mixed grill</text><text x="274" y="204" text-anchor="end">95</text>
+    <text x="26" y="244">Lamb chops</text><text x="274" y="244" text-anchor="end">115</text>
+    <text x="26" y="284">Kunafa</text><text x="274" y="284" text-anchor="end">38</text>
+  </g>
+  <ellipse cx="78" cy="198" rx="62" ry="20" fill="none" stroke="#C8402A" stroke-width="3" transform="rotate(-3 78 198)"/>
+  <g class="a flick" style="transform-origin:150px 360px"><path d="M110 360c-6-24 14-30 10-54 18 14 22 30 16 54z" fill="#E3A72F"/><path d="M146 360c-8-30 18-36 12-66 22 18 26 40 20 66z" fill="#E8752F"/><path d="M186 360c-6-22 14-30 10-50 18 14 22 30 16 50z" fill="#E3A72F"/></g>
+</g>
+<g transform="translate(470 60) rotate(3)">
+  <rect width="250" height="460" rx="34" fill="#2B231E"/>
+  <rect x="14" y="18" width="222" height="424" rx="22" fill="#556B2F"/>
+  <text x="125" y="120" text-anchor="middle" font-family="Arial, sans-serif" font-weight="800" font-size="34" fill="#F7EEDC" textLength="180" lengthAdjust="spacingAndGlyphs">Your table</text>
+  <text x="125" y="160" text-anchor="middle" font-family="Arial, sans-serif" font-weight="800" font-size="34" fill="#F7EEDC" textLength="160" lengthAdjust="spacingAndGlyphs">is ready!</text>
+  <text x="125" y="260" text-anchor="middle" font-family="Arial, sans-serif" font-weight="800" font-size="64" fill="#F7EEDC">4:59</text>
+  <rect x="36" y="320" width="178" height="44" fill="#E3A72F"/><text x="125" y="348" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="16" fill="#2B231E">I'm at my table</text>
+  <rect x="36" y="376" width="178" height="44" fill="#F7EEDC"/><text x="125" y="404" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="16" fill="#2B231E">I'm on my way</text>
+  <g class="a ring" style="transform-origin:125px 52px"><path d="M110 70h30l-4-6v-10a11 11 0 0 0-22 0v10z" fill="#E3A72F"/><circle cx="125" cy="74" r="4" fill="#E3A72F"/></g>
+</g>
+<g fill="none" stroke="#2B231E" stroke-width="3" stroke-linecap="round" opacity=".55">
+  <path class="a rise" d="M400 330c-8-10 8-16 0-28" style="animation-delay:0s"/>
+  <path class="a rise" d="M424 322c-8-10 8-16 0-28" style="animation-delay:1s"/>
+  <path class="a rise" d="M448 330c-8-10 8-16 0-28" style="animation-delay:2s"/>
+</g>
+<circle cx="740" cy="545" r="26" fill="#C8402A"/><text x="740" y="556" text-anchor="middle" font-family="Arial, sans-serif" font-weight="800" font-size="26" fill="#F7EEDC">ج</text>
+</svg>
