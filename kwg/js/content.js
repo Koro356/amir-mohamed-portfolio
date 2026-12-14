@@ -60,12 +60,12 @@ export const SITE = {
         problem: 'سوق لثلاث ليالٍ فيه موسيقى وورش وأربعون كشكاً — وكل معلوماته مبعثرة بين منشورات وقصص إنستغرام.',
         solution: 'موقع بروح ملصق ليلي فيه عدّ تنازلي مباشر، وبرنامج كل ليلة، وأداة تذاكر تحسب المجموع وترسل الطلب عبر واتساب، وورش يمكن حجزها ودليل للأكشاك.' } },
     { id: 'rose-cafe', category: 'web', art: 'assets/art/rose-cafe.svg', demo: 'demos/rose-cafe/',
-      en: { title: 'ROSÉ Café', client: 'Specialty coffee shop, Dubai',
-        problem: 'A beautiful café that customers loved on Instagram, but there was no place to see the full menu, prices or opening hours.',
-        solution: 'An elegant one-page website in English and Arabic: a dark, romantic look, a 20-item menu with AED prices, the signature Rosé Latte, and ordering ahead on WhatsApp.' },
-      ar: { title: 'مقهى روزيه', client: 'مقهى قهوة مختصة، دبي',
-        problem: 'مقهى جميل يحبه العملاء على إنستغرام، لكن لا يوجد مكان يعرض القائمة كاملة والأسعار وأوقات العمل.',
-        solution: 'موقع أنيق من صفحة واحدة بالعربية والإنجليزية: مظهر داكن ورومانسي، وقائمة من ٢٠ صنفًا بالأسعار بالدرهم، ومشروب روزيه لاتيه المميز، والطلب المسبق عبر واتساب.' } },
+      en: { title: 'Rose Cafe', client: 'Neighbourhood café',
+        problem: 'A friendly corner café with great coffee and fresh pastries, but nothing online that felt as warm and fun as walking in.',
+        solution: 'A bright, playful one-page website: bouncing photo cards, a spinning "Hot!" badge, colour-block menu tiles for coffee, pastry and brunch, a wavy story band and a visit card with hours and a map.' },
+      ar: { title: 'روز كافيه', client: 'مقهى الحي',
+        problem: 'مقهى صغير ودود فيه قهوة رائعة ومعجنات طازجة، لكن لا يوجد له حضور على الإنترنت يشبه دفء المكان ومرحه.',
+        solution: 'موقع من صفحة واحدة بألوان مشرقة وروح مرحة: صور تتمايل، وشارة «ساخن!» تدور، وبطاقات ملونة للقائمة من قهوة ومعجنات وفطور متأخر، وقسم لقصة المقهى بحواف متموجة، وبطاقة زيارة فيها أوقات العمل والخريطة.' } },
   ],
 
   // All interface text.
