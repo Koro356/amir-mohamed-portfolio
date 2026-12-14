@@ -124,7 +124,7 @@ html[lang="ar"] .concept-badge { letter-spacing: 0; }
 
 /* ---------- about ---------- */
 .about-wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: clamp(32px, 6vw, 80px); align-items: center; }
-/* Koro's photo: the circle sits at the bottom of a taller box; the photo's lower half is cut to
+/* Amir's photo: the circle sits at the bottom of a taller box; the photo's lower half is cut to
    the circle, its upper half is not, so the head comes out over the top edge. */
 .about-mark { position: relative; max-width: 380px; width: 100%; aspect-ratio: 1 / 1.22; }
 .about-circle { position: absolute; inset-inline: 0; bottom: 0; aspect-ratio: 1; border-radius: 50%; background: var(--wine); }
