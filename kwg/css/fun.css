@@ -75,7 +75,7 @@ svg.logo-draw .logo-k { fill: currentColor; stroke: currentColor; stroke-width: 
 .archer.is-shooting .a-string { animation: twang .3s ease-out; transform-box: view-box; transform-origin: 56px 41px; }
 @keyframes nock { 0% { opacity: 0; } 70% { opacity: 0; } 100% { opacity: 1; } }
 @keyframes twang { 0% { transform: scaleX(1.25); } 40% { transform: scaleX(.85); } 100% { transform: scaleX(1); } }
-.archer.is-hopping > svg { animation: hop .5s var(--ease); }
+.archer.is-hopping > svg, .archer.is-hopping > .archer-eyes { animation: hop .5s var(--ease); }
 @keyframes hop { 0%, 100% { translate: 0 0; } 40% { translate: 0 -14px; } }
 
 .archer-eyes { inset: 23% auto auto 33.3%; width: 22.2%; height: 9%; padding: 0; gap: 10%; transition: left .2s var(--ease); }
