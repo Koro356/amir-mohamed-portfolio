@@ -271,5 +271,6 @@ html[dir="rtl"] .field input[dir="ltr"] { text-align: right; }
 
   /* room under the footer text for the eyes and the archer */
   .site-footer { padding-bottom: calc(2.5rem + 48px); }
+  .back-link { padding-block: 10px; }
 }
 @media (max-width: 349px) { .header-cta { display: none; } }
