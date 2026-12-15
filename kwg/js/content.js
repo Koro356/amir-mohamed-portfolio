@@ -59,7 +59,7 @@ export const SITE = {
       ar: { title: 'ليالي', client: 'سوق ليلي شتوي، خور دبي',
         problem: 'سوق لثلاث ليالٍ فيه موسيقى وورش وأربعون كشكاً — وكل معلوماته مبعثرة بين منشورات وقصص إنستغرام.',
         solution: 'موقع بروح ملصق ليلي فيه عدّ تنازلي مباشر، وبرنامج كل ليلة، وأداة تذاكر تحسب المجموع وترسل الطلب عبر واتساب، وورش يمكن حجزها ودليل للأكشاك.' } },
-    { id: 'rose-cafe', category: 'web', art: 'assets/art/rose-cafe.svg', demo: 'demos/rose-cafe/',
+    { id: 'rose-cafe', category: 'web', art: 'assets/art/rose-cafe.jpg', demo: 'demos/rose-cafe/',
       en: { title: 'Rose Cafe', client: 'Neighbourhood café',
         problem: 'A friendly corner café with great coffee and fresh pastries, but nothing online that felt as warm and fun as walking in.',
         solution: 'A bright, playful one-page website: bouncing photo cards, a spinning "Hot!" badge, colour-block menu tiles for coffee, pastry and brunch, a wavy story band and a visit card with hours and a map.' },
