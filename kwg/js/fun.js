@@ -97,9 +97,6 @@ function makeEyes() {
 }
 
 function initEyes() {
-  // Give the big wine circle in the hero a pair of eyes.
-  const host = document.querySelector('.shape--circle.shape--wine');
-  if (host) host.append(makeEyes());
   addEventListener('pointermove', (e) => { px = e.clientX; py = e.clientY; look(); }, { passive: true });
   addEventListener('pointerdown', (e) => { px = e.clientX; py = e.clientY; look(); }, { passive: true });
   addEventListener('scroll', look, { passive: true });
