@@ -1,5 +1,5 @@
 import { t } from './i18n.js';
-import { SITE } from './content.js';
+import { SITE } from './content.js?v=p1215f';
 
 /** Client-side checks before the message opens in WhatsApp. */
 export function initForm() {

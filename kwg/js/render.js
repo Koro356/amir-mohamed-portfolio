@@ -1,4 +1,4 @@
-import { SITE } from './content.js';
+import { SITE } from './content.js?v=p1215f';
 import { t } from './i18n.js';
 import { SERVICE_ART } from './service-art.js?v=p1215d';
 

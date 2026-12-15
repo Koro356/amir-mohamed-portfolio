@@ -1,4 +1,4 @@
-import { SITE } from './content.js';
+import { SITE } from './content.js?v=p1215f';
 
 const KEY = 'kwg-lang';
 let current = 'en';
