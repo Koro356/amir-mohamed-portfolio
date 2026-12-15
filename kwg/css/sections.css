@@ -32,7 +32,8 @@
 }
 .logo::after { content: ""; position: absolute; right: 0; bottom: .12em; width: .22em; height: .22em; border-radius: 50%; background: var(--wine-soft); }
 html[lang="ar"] .logo { font-family: var(--font-display); }
-.brand-full { font-size: .82rem; color: var(--ink-soft); font-weight: 500; letter-spacing: .02em; }
+.brand-full { font-family: var(--font-display); font-size: 1.15rem; font-weight: 600; color: var(--wine); letter-spacing: -.01em; line-height: 1.15; }
+html[lang="ar"] .brand-full { font-family: var(--font-display-ar); }
 .site-nav { display: flex; gap: clamp(.8rem, 2vw, 1.8rem); }
 .site-nav a { text-decoration: none; font-weight: 500; position: relative; padding-block: .3rem; }
 .site-nav a::after { content: ""; position: absolute; inset-inline: 0; bottom: 0; height: 2px; background: var(--wine); transform: scaleX(0); transition: transform .3s var(--ease); }
@@ -205,7 +206,7 @@ html[dir="rtl"] .field input[dir="ltr"] { text-align: right; }
 }
 @media (max-width: 720px) {
   .site-nav { display: none; }
-  .brand-full { display: none; }
+  .brand-full { font-size: 1rem; }
   .tiktok-list { grid-auto-flow: column; grid-auto-columns: 78%; grid-template-columns: none; overflow-x: auto; scroll-snap-type: x mandatory; padding-block-end: .5rem; }
   .tiktok-item { scroll-snap-align: start; }
 }
