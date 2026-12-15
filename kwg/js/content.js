@@ -71,7 +71,7 @@ export const SITE = {
   // All interface text.
   strings: {
     en: {
-      'meta.title': 'KWG — Koro Web & Graphic',
+      'meta.title': 'Koro Web & Graphic',
       'skip': 'Skip to content',
       'nav.work': 'Work', 'nav.services': 'Services', 'nav.about': 'About', 'nav.contact': 'Contact',
       'lang.toggle': 'EN', 'lang.toggleLabel': 'التبديل إلى العربية',
@@ -102,7 +102,7 @@ export const SITE = {
       'form.error.message': 'Please write a few words about your project.',
       'contact.or': 'Or message me directly',
       'social.whatsapp': 'WhatsApp', 'social.instagram': 'Instagram', 'social.tiktok': 'TikTok', 'social.email': 'Email',
-      'footer': '© KWG — Koro Web & Graphic. Designed and built by Amir Mohamed.',
+      'footer': '© Koro Web & Graphic. Designed and built by Amir Mohamed.',
       'project.back': '← Back to work', 'project.client': 'Client', 'project.problem': 'The problem', 'project.solution': 'What I made',
       'project.demo': 'Open the live website',
       'project.cta': 'Want something like this?', 'project.notfound': 'Project not found',
@@ -110,7 +110,7 @@ export const SITE = {
       'thanks.title': 'Thank you!', 'thanks.body': 'Your message has arrived. I’ll reply as soon as possible — usually within a day.', 'thanks.back': '← Back to the site',
     },
     ar: {
-      'meta.title': 'KWG — كورو للتصميم الجرافيكي والمواقع',
+      'meta.title': 'كورو للتصميم الجرافيكي والمواقع',
       'skip': 'انتقل إلى المحتوى',
       'nav.work': 'أعمالي', 'nav.services': 'الخدمات', 'nav.about': 'من أنا', 'nav.contact': 'تواصل',
       'lang.toggle': 'ع', 'lang.toggleLabel': 'Switch to English',
@@ -141,7 +141,7 @@ export const SITE = {
       'form.error.message': 'من فضلك اكتب بضع كلمات عن مشروعك.',
       'contact.or': 'أو راسلني مباشرة',
       'social.whatsapp': 'واتساب', 'social.instagram': 'إنستغرام', 'social.tiktok': 'تيك توك', 'social.email': 'البريد الإلكتروني',
-      'footer': '© KWG — كورو للتصميم الجرافيكي والمواقع. صمّمه وبناه أمير محمد.',
+      'footer': '© كورو للتصميم الجرافيكي والمواقع. صمّمه وبناه أمير محمد.',
       'project.back': 'العودة إلى الأعمال →', 'project.client': 'العميل', 'project.problem': 'المشكلة', 'project.solution': 'ما صمّمته',
       'project.demo': 'افتح الموقع مباشرة',
       'project.cta': 'تريد شيئًا مثل هذا؟', 'project.notfound': 'المشروع غير موجود',

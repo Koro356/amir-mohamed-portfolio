@@ -9,7 +9,7 @@ const root = document.getElementById('project-root');
 
 function render(lang) {
   if (!project) {
-    document.title = `${t('project.notfound')} — KWG`;
+    document.title = `${t('project.notfound')} — Koro Web & Graphic`;
     root.innerHTML = `<div class="project-missing">
       <h1>${esc(t('project.notfound'))}</h1>
       <p>${esc(t('project.notfoundBody'))}</p>
@@ -17,7 +17,7 @@ function render(lang) {
     return;
   }
   const c = project[lang];
-  document.title = `${c.title} — KWG`;
+  document.title = `${c.title} — Koro Web & Graphic`;
   root.innerHTML = `<article class="project-detail">
     <a class="back-link" href="index.html#work">${esc(t('project.back'))}</a>
     ${project.concept === false ? '' : `<span class="concept-badge">${esc(t('work.concept'))}</span>`}
