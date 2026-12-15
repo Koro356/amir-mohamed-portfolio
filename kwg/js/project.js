@@ -1,6 +1,7 @@
 import { SITE } from './content.js';
 import { initLang, t } from './i18n.js';
 import { socialLinks } from './render.js';
+import { initFun } from './fun.js';
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const id = new URLSearchParams(location.search).get('id');
@@ -39,3 +40,4 @@ function render(lang) {
 
 document.addEventListener('langchange', (e) => render(e.detail.lang));
 initLang();
+initFun();
