@@ -269,3 +269,9 @@ nav a:hover { background-size: 100% 2px; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* phones: easier to tap */
+@media (max-width: 719px) {
+  .text-link { display: inline-block; padding-block: 8px; }
+  dd a { display: inline-block; padding-block: 10px; }
+}
