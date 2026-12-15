@@ -115,7 +115,7 @@ html[lang="ar"] .concept-badge { letter-spacing: 0; }
 .service-back:focus { outline: none; }
 .service-back:focus-visible { outline: 3px solid var(--wine-soft); outline-offset: 3px; }
 .svc-art { display: block; aspect-ratio: 220 / 150; margin: -.2rem -.3rem .6rem; }
-.svc-svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.svc-svg { width: 100%; height: 100%; display: block; overflow: visible; direction: ltr; }
 .service h3 { font-size: 1.35rem; margin: .2rem 0 .5rem; }
 .service-toggle { all: unset; cursor: pointer; color: var(--wine); font: inherit; line-height: 1.25; }
 .service-toggle::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius); }
@@ -315,7 +315,7 @@ html[dir="rtl"] .field input[dir="ltr"] { text-align: right; }
   html[lang="ar"] .hero-sub, html[lang="ar"] .service-desc, html[lang="ar"] .about-text p { font-size: 1.02rem; line-height: 1.8; }
 
   .service-face { padding: 1.2rem 1.2rem 1.3rem; }
-  .svc-art { max-width: 300px; margin-inline: auto; }
+  .svc-art { width: min(100%, 250px); margin-inline: auto; }
   .service-more { min-height: 44px; }
   .concept-badge { font-size: .78rem; }
   .socials a { min-height: 44px; }
