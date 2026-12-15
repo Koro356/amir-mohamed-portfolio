@@ -21,7 +21,7 @@ export function setLang(lang) {
   html.lang = current;
   html.dir = current === 'ar' ? 'rtl' : 'ltr';
   document.title = t(document.body.dataset.titleKey || 'meta.title');
-  document.querySelectorAll('[data-i18n]').forEach((el) => { el.textContent = t(el.dataset.i18n); });
+  document.querySelectorAll('[data-i18n]').forEach((el) => { const v = t(el.dataset.i18n); if (v !== el.dataset.i18n) el.textContent = v; });
   for (const attr of ['aria-label', 'placeholder', 'title']) {
     document.querySelectorAll(`[data-i18n-${attr}]`).forEach((el) => el.setAttribute(attr, t(el.getAttribute(`data-i18n-${attr}`))));
   }
