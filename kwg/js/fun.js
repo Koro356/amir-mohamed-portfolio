@@ -124,7 +124,7 @@ const ARCHER_SVG = `
   </g>
 </svg>`;
 
-const TARGETS = 'a, button, input, textarea, select, label, img, h1, h2, h3, .project-card, .service, .shape, .filter, .btn, .hero-eyebrow, .eyes';
+const TARGETS = 'a, button, input, textarea, select, label, img, h1, h2, h3, .project-card, .service, .shape, .filter, .btn, .eyes';
 
 function initArcher() {
   const archer = document.createElement('div');

@@ -63,8 +63,6 @@ html[lang="ar"] #lang-toggle .letters-ar { display: inline; }
 .hero { position: relative; min-height: min(92svh, 860px); display: grid; align-items: center; overflow: hidden; padding-block: 72px 96px; }
 .hero-inner { position: relative; z-index: 2; pointer-events: none; }
 .hero-inner :is(a, button) { pointer-events: auto; }
-.hero-eyebrow { display: inline-flex; align-items: center; gap: .6rem; font-weight: 600; color: var(--wine); background: var(--cream); padding: .45rem 1rem; border-radius: 999px; margin: 0 0 1.4rem; font-size: .95rem; }
-.hero-eyebrow .dot { width: .6rem; height: .6rem; border-radius: 50%; background: var(--wine); }
 .hero-title { font-size: clamp(2.6rem, 8.4vw, 6.4rem); font-weight: 600; letter-spacing: -.035em; max-width: 13ch; margin-block-end: .35em; }
 html[lang="ar"] .hero-title { letter-spacing: 0; line-height: 1.22; max-width: 14ch; font-size: clamp(2.3rem, 7.2vw, 5.4rem); }
 .hero-sub { font-size: clamp(1.05rem, 1.8vw, 1.3rem); max-width: 40ch; color: var(--ink-soft); margin: 0 0 2rem; }
@@ -135,9 +133,6 @@ html[lang="ar"] .concept-badge { letter-spacing: 0; }
 .about-mark::after { content: ""; position: absolute; z-index: 1; width: 26%; aspect-ratio: 1; border-radius: 50%; background: var(--wine-soft); inset-inline-end: 2%; bottom: 6%; }
 .about-text p { font-size: 1.15rem; max-width: 56ch; }
 #about { padding-block-start: 0; }
-.about-points { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: .7rem; }
-.about-points li { background: var(--cream); padding: .5rem 1rem; border-radius: 999px; font-weight: 500; }
-.about-points li::before { content: "● "; color: var(--wine); }
 
 /* ---------- testimonials ---------- */
 .testimonial-list { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 1.2rem; }
@@ -213,7 +208,6 @@ html[dir="rtl"] .field input[dir="ltr"] { text-align: right; }
 
 /* ---------- motion preferences ---------- */
 @media (prefers-reduced-motion: no-preference) {
-  .hero-eyebrow .dot { animation: pulse 2s infinite; }
   .thanks-dot { animation: pulse 2.4s infinite; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -237,7 +231,6 @@ html[dir="rtl"] .field input[dir="ltr"] { text-align: right; }
   .hero { min-height: min(calc(100svh - 80px), 860px); padding-block: 32px; }
   .hero-photo { max-width: min(420px, 100%, 62svh); }
   .hero-title, html[lang="ar"] .hero-title { font-size: clamp(2.4rem, min(5.8vw, 9.6svh), 5.2rem); max-width: 14ch; margin-block-end: .25em; }
-  .hero-eyebrow { margin-block-end: 1rem; }
   .hero-sub { margin-block-end: 1.25rem; }
   .hero-hint { margin: 1.2rem 0 0; }
 }
@@ -257,7 +250,6 @@ html[dir="rtl"] .field input[dir="ltr"] { text-align: right; }
   #lang-toggle { width: 40px; height: 40px; padding: 5px; }
 
   .hero { min-height: 0; padding-block: 28px 40px; }
-  .hero-eyebrow { font-size: .85rem; padding: .4rem .85rem; }
   .hero-hint { margin-top: 1.2rem; }
   .hero-inner { gap: 28px; }
   html[lang="ar"] .hero-sub, html[lang="ar"] .service p, html[lang="ar"] .about-text p { font-size: 1.02rem; line-height: 1.8; }
