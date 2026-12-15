@@ -245,3 +245,31 @@ html[dir="rtl"] .field input[dir="ltr"] { text-align: right; }
   .hero-inner { grid-template-columns: minmax(0, 1fr); gap: 40px; }
   .hero-photo { max-width: min(300px, 82%); }
 }
+
+/* ---------- phones ---------- */
+@media (max-width: 720px) {
+  .site-header { gap: .5rem; padding-inline: 14px; padding-block: .6rem; }
+  .brand { gap: .45rem; min-width: 0; }
+  .site-header .logo-mark { height: 40px; flex: none; }
+  .brand-full { font-size: .95rem; line-height: 1.1; min-width: 0; text-wrap: balance; }
+  html[lang="ar"] .brand-full { font-size: .88rem; line-height: 1.25; }
+  .header-cta { white-space: nowrap; flex: none; font-size: .82rem; padding: .7em 1em; min-height: 40px; align-items: center; }
+  #lang-toggle { width: 40px; height: 40px; padding: 5px; }
+
+  .hero { min-height: 0; padding-block: 28px 40px; }
+  .hero-eyebrow { font-size: .85rem; padding: .4rem .85rem; }
+  .hero-hint { margin-top: 1.2rem; }
+  .hero-inner { gap: 28px; }
+  html[lang="ar"] .hero-sub, html[lang="ar"] .service p, html[lang="ar"] .about-text p { font-size: 1.02rem; line-height: 1.8; }
+
+  .service { padding: 1.4rem 1.2rem; }
+  .service-quote { display: inline-flex; align-items: center; min-height: 44px; align-self: flex-start; }
+  .concept-badge { font-size: .78rem; }
+  .socials a { min-height: 44px; }
+  .contact-form .btn { justify-self: stretch; justify-content: center; }
+  .field :is(input, select, textarea) { font-size: 16px; } /* stops iPhone zooming in on tap */
+
+  /* room under the footer text for the eyes and the archer */
+  .site-footer { padding-bottom: calc(2.5rem + 48px); }
+}
+@media (max-width: 349px) { .header-cta { display: none; } }
