@@ -230,3 +230,9 @@ nav a:hover { color: var(--gold); }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* phones: easier to tap */
+@media (max-width: 719px) {
+  dd a { display: inline-block; padding-block: 10px; }
+  #lang-toggle { min-height: 44px; }
+}

@@ -210,3 +210,9 @@ nav a:hover { color: var(--lime); }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .js .reveal { transform: none; }
 }
+
+/* phones: easier to tap */
+@media (max-width: 719px) {
+  dd a { display: inline-block; padding-block: 10px; }
+  #lang-toggle { min-height: 44px; }
+}
