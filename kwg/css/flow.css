@@ -1,0 +1,72 @@
+/* Smooth, connected feel: reading bar, settling header, current menu link, drawn title lines,
+   leaning buttons, pointer light on cards, form feedback and soft page changes. */
+
+/* page changes between the home page and project pages fade instead of flashing */
+@view-transition { navigation: auto; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .35s; }
+
+/* reading bar */
+.read-bar { position: fixed; z-index: 60; inset-inline: 0; top: 0; height: 3px; background: linear-gradient(90deg, var(--wine-soft), var(--wine)); transform: scaleX(0); transform-origin: 0 50%; pointer-events: none; }
+html[dir="rtl"] .read-bar { transform-origin: 100% 50%; background: linear-gradient(270deg, var(--wine-soft), var(--wine)); }
+
+/* header settles once you scroll */
+.site-header { transition: padding .35s var(--ease), box-shadow .35s var(--ease), background .35s; }
+.site-header.is-scrolled { padding-block: .55rem; box-shadow: 0 10px 30px -22px rgb(74 13 26 / .5); background: color-mix(in srgb, var(--cream) 88%, transparent); }
+.site-header .logo-mark { transition: height .35s var(--ease); }
+
+/* menu link for the section on screen */
+.site-nav a.is-current { color: var(--wine); }
+.site-nav a.is-current::after { transform: scaleX(1); }
+
+/* section titles get a hand-drawn line */
+.draw-line { position: relative; display: inline-block; padding-bottom: .15em; }
+.draw-line::after {
+  content: ""; position: absolute; inset-inline-start: 0; bottom: 0; width: min(120px, 60%); height: 6px; border-radius: 6px;
+  background: var(--wine-soft); opacity: .55; transform: scaleX(0); transform-origin: 0 50%;
+  transition: transform .9s var(--ease) .15s;
+}
+html[dir="rtl"] .draw-line::after { transform-origin: 100% 50%; }
+.draw-line.is-drawn::after { transform: scaleX(1); }
+#contact .draw-line::after { background: var(--beige-deep); }
+
+/* hero moves at its own pace while you scroll */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-shapes { translate: 0 calc(var(--scroll, 0) * .22px); }
+  .hero-photo { translate: 0 calc(var(--scroll, 0) * -.06px); }
+  .hero-copy { opacity: calc(1 - var(--scroll, 0) / 900); }
+}
+
+/* buttons lean toward the pointer */
+.btn, .service-quote, #lang-toggle { translate: var(--mgx, 0) var(--mgy, 0); transition-property: transform, background, box-shadow, translate, color; }
+.btn:not(.is-magnet), .service-quote:not(.is-magnet), #lang-toggle:not(.is-magnet) { transition-duration: .45s; }
+
+/* soft light that follows the pointer */
+@media (hover: hover) and (pointer: fine) {
+  .project-card, .service-front, .contact-form {
+    background-image: radial-gradient(260px circle at var(--gx, -300px) var(--gy, -300px), rgb(255 255 255 / .55), transparent 70%);
+  }
+  .service-front { background-image: radial-gradient(240px circle at var(--gx, -300px) var(--gy, -300px), rgb(255 255 255 / .5), transparent 70%); }
+}
+
+/* form: the picked service glows, filled fields get a tick, the send button lights up */
+.field.is-picked select { animation: picked 1.4s var(--ease); }
+@keyframes picked { 0%, 100% { box-shadow: 0 0 0 0 transparent; } 25% { box-shadow: 0 0 0 4px var(--wine-soft); } }
+.field { position: relative; }
+.field.is-filled > label::after { content: " ✓"; color: var(--wine-soft); font-weight: 700; }
+.contact-form button[type="submit"] { transition: transform .25s var(--ease), box-shadow .25s, background .3s, translate .45s var(--ease); }
+.contact-form button.is-ready { background: var(--wine-ink); }
+@media (prefers-reduced-motion: no-preference) {
+  .contact-form button.is-ready { animation: ready 2.4s ease-in-out infinite; }
+}
+@keyframes ready { 0%, 100% { box-shadow: 0 6px 0 -1px var(--wine-ink), 0 0 0 0 rgb(110 21 39 / .35); } 50% { box-shadow: 0 6px 0 -1px var(--wine-ink), 0 0 0 8px rgb(110 21 39 / 0); } }
+
+/* links and fields respond a little when pressed */
+.filter, .site-nav a, .socials a { transition: transform .2s var(--ease), background .25s, color .25s; }
+.filter:active, .socials a:active { transform: scale(.96); }
+.field :is(input, select, textarea) { transition: border-color .25s, box-shadow .25s, background .25s; }
+.field :is(input, select, textarea):focus { box-shadow: 0 0 0 4px color-mix(in srgb, var(--wine) 18%, transparent); }
+
+@media (prefers-reduced-motion: reduce) {
+  .btn, .service-quote, #lang-toggle { translate: none; }
+  .draw-line::after { transform: scaleX(1); }
+}

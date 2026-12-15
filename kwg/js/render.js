@@ -58,7 +58,7 @@ function renderServices(lang) {
         <div class="service-face service-back" id="svc-${esc(s.id)}" tabindex="-1" inert>
           <p class="service-back-title">${esc(s[lang].title)}</p>
           <p class="service-desc">${esc(s[lang].desc)}</p>
-          <a class="service-quote" href="#contact">${esc(t('services.quote'))}</a>
+          <a class="service-quote" href="#contact" data-need="${esc(s.id)}">${esc(t('services.quote'))}</a>
           <button class="service-close" type="button">${esc(say('services.back', lang, 'Back to the picture', 'رجوع للصورة'))}</button>
         </div>
       </div>
