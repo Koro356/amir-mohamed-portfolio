@@ -1,5 +1,6 @@
 import { SITE } from './content.js';
 import { t } from './i18n.js';
+import { SERVICE_ART } from './service-art.js?v=p1215d';
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 let activeFilter = 'all';
@@ -40,15 +41,52 @@ function renderWork(lang) {
   applyFilter();
 }
 
+// Falls back to built-in words if a cached copy of content.js does not have the key yet.
+const say = (key, lang, en, ar) => { const v = t(key); return v === key ? (lang === 'ar' ? ar : en) : v; };
+
 function renderServices(lang) {
   const list = document.getElementById('services-list');
   if (!list) return;
-  list.innerHTML = SITE.services.map((s, i) => `<li class="service reveal" style="--i:${i}">
-      <span class="service-icon" aria-hidden="true">${esc(s.icon)}</span>
-      <h3>${esc(s[lang].title)}</h3>
-      <p>${esc(s[lang].desc)}</p>
-      <a class="service-quote" href="#contact">${esc(t('services.quote'))}</a>
+  // Each card shows a drawing first; a tap or click turns it over to show the words and the quote link.
+  list.innerHTML = SITE.services.map((s, i) => `<li class="service reveal" style="--i:${i}" data-service="${esc(s.id)}">
+      <div class="service-flip">
+        <div class="service-face service-front">
+          <span class="svc-art">${SERVICE_ART[s.id] || ''}</span>
+          <h3><button class="service-toggle" type="button" aria-expanded="false" aria-controls="svc-${esc(s.id)}">${esc(s[lang].title)}</button></h3>
+          <span class="service-more" aria-hidden="true"><span class="service-more-icon">↻</span> ${esc(say('services.more', lang, 'See what’s included', 'اعرف التفاصيل'))}</span>
+        </div>
+        <div class="service-face service-back" id="svc-${esc(s.id)}" tabindex="-1" inert>
+          <p class="service-back-title">${esc(s[lang].title)}</p>
+          <p class="service-desc">${esc(s[lang].desc)}</p>
+          <a class="service-quote" href="#contact">${esc(t('services.quote'))}</a>
+          <button class="service-close" type="button">${esc(say('services.back', lang, 'Back to the picture', 'رجوع للصورة'))}</button>
+        </div>
+      </div>
     </li>`).join('');
+}
+
+function flipService(card, open) {
+  const front = card.querySelector('.service-front');
+  const back = card.querySelector('.service-back');
+  card.classList.toggle('is-flipped', open);
+  card.querySelector('.service-toggle').setAttribute('aria-expanded', String(open));
+  front.inert = open;
+  back.inert = !open;
+  (open ? back : card.querySelector('.service-toggle')).focus({ preventScroll: true });
+}
+
+function initServices() {
+  const list = document.getElementById('services-list');
+  if (!list) return;
+  list.addEventListener('click', (e) => {
+    const card = e.target.closest('.service');
+    if (!card || e.target.closest('.service-quote')) return;
+    flipService(card, !card.classList.contains('is-flipped'));
+  });
+  list.addEventListener('keydown', (e) => {
+    const card = e.target.closest('.service.is-flipped');
+    if (card && e.key === 'Escape') flipService(card, false);
+  });
 }
 
 function renderTikTok() {
@@ -121,6 +159,7 @@ export function renderAll(lang) {
 }
 
 export function initRender() {
+  initServices();
   document.getElementById('work-filters')?.addEventListener('click', (e) => {
     const b = e.target.closest('button[data-filter]');
     if (!b) return;

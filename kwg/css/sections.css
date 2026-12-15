@@ -104,12 +104,68 @@ html[lang="ar"] .concept-badge { letter-spacing: 0; }
 /* ---------- services ---------- */
 #services { background: var(--cream); border-radius: clamp(24px, 4vw, 48px); margin-inline: clamp(8px, 1.5vw, 20px); }
 .services-list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 1.2rem; }
-.service { background: var(--beige); border-radius: var(--radius); padding: 1.8rem 1.5rem; display: flex; flex-direction: column; transition: transform .35s var(--ease), background .35s; }
-.service:hover { transform: translateY(-6px) rotate(-.6deg); background: var(--beige-deep); }
-.service-icon { font-size: 1.8rem; color: var(--wine); display: inline-block; }
-.service h3 { font-size: 1.35rem; margin: .8rem 0 .4rem; }
-.service p { color: var(--ink-soft); margin: 0 0 1.2rem; flex: 1; }
+.service { perspective: 1400px; transition: transform .35s var(--ease); }
+.service:hover { transform: translateY(-6px); }
+.service-flip { display: grid; height: 100%; transform-style: preserve-3d; transition: transform .7s var(--ease); }
+.service.is-flipped .service-flip { transform: rotateY(180deg); }
+.service-face { grid-area: 1 / 1; border-radius: var(--radius); padding: 1.4rem 1.4rem 1.5rem; display: flex; flex-direction: column; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.service-front { position: relative; background: var(--beige); transition: background .35s; cursor: pointer; }
+.service:hover .service-front { background: var(--beige-deep); }
+.service-back { background: var(--wine); color: var(--cream); transform: rotateY(180deg); cursor: pointer; }
+.service-back:focus { outline: none; }
+.service-back:focus-visible { outline: 3px solid var(--wine-soft); outline-offset: 3px; }
+.svc-art { display: block; aspect-ratio: 220 / 150; margin: -.2rem -.3rem .6rem; }
+.svc-svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.service h3 { font-size: 1.35rem; margin: .2rem 0 .5rem; }
+.service-toggle { all: unset; cursor: pointer; color: var(--wine); font: inherit; line-height: 1.25; }
+.service-toggle::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius); }
+.service-toggle:focus-visible::after { outline: 3px solid var(--wine); outline-offset: 3px; }
+.service-more { margin-top: auto; display: inline-flex; align-items: center; gap: .45rem; font-size: .9rem; font-weight: 600; color: var(--wine-soft); }
+.service-more-icon { display: inline-grid; place-items: center; width: 1.6rem; height: 1.6rem; border-radius: 50%; background: var(--cream); color: var(--wine); font-size: .95rem; transition: transform .5s var(--ease); }
+.service:hover .service-more-icon { transform: rotate(180deg); }
+.service-back-title { font-family: var(--font-display); font-size: 1.3rem; font-weight: 600; margin: 0 0 .7rem; line-height: 1.25; }
+html[lang="ar"] .service-back-title { font-family: var(--font-display-ar); }
+.service-desc { margin: 0 0 1.2rem; flex: 1; font-size: 1.05rem; line-height: 1.6; color: var(--cream); }
 .service-quote { font-weight: 600; color: var(--wine); text-underline-offset: 4px; }
+.service-back .service-quote { align-self: flex-start; display: inline-flex; align-items: center; min-height: 44px; padding: 0 1.1rem; border-radius: 999px; background: var(--cream); color: var(--wine); text-decoration: none; }
+.service-back .service-quote:hover { background: var(--beige); }
+.service-close { all: unset; cursor: pointer; margin-top: .6rem; align-self: flex-start; min-height: 44px; display: inline-flex; align-items: center; font-size: .9rem; color: var(--beige); text-decoration: underline; text-underline-offset: 4px; }
+.service-close:focus-visible, .service-back .service-quote:focus-visible { outline: 3px solid var(--cream); outline-offset: 3px; }
+
+/* drawing colours */
+.a-wine { fill: var(--wine); } .a-soft { fill: var(--wine-soft); } .a-cream { fill: var(--cream); }
+.a-deep { fill: var(--beige-deep); } .a-ink { fill: var(--ink); } .a-wine-ink { fill: var(--wine-ink); }
+.a-line { fill: none; stroke: var(--wine); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.a-thick { stroke-width: 7; }
+.a-dash { stroke-dasharray: 4 7; stroke-width: 2; opacity: .6; }
+.a-line-cream { fill: none; stroke: var(--cream); stroke-width: 4; stroke-linecap: round; }
+.a-outline { stroke: var(--beige-deep); stroke-width: 1.5; }
+.a-font { font-family: var(--font-display); font-size: 40px; font-weight: 600; fill: var(--wine); }
+.service-back .a-cream { fill: var(--cream); }
+
+/* drawing motion: plays once the card is on screen, and again on hover */
+@media (prefers-reduced-motion: no-preference) {
+  .a-draw { stroke-dasharray: 1; stroke-dashoffset: 0; }
+  .service.is-visible .a-draw, .service:hover .a-draw { animation: svc-draw 1.6s var(--ease) both; }
+  .service.is-visible .a-pop, .service:hover .a-pop { animation: svc-pop .6s var(--ease) both; animation-delay: var(--d, 0s); }
+  .a-pop, .a-heart, .a-pen, .a-cursor, .a-bubble, .a-box, .a-card { transform-box: fill-box; transform-origin: center; }
+  .service.is-visible .a-pen { animation: svc-pen 1.6s var(--ease) both; }
+  .service.is-visible .a-heart { animation: svc-heart 3.2s ease-in-out infinite; }
+  .service.is-visible .a-bubble { animation: svc-float 3.2s ease-in-out 1.6s infinite; }
+  .service.is-visible .a-cursor { animation: svc-cursor 3.4s var(--ease) infinite; }
+  .service.is-visible .a-btn { animation: svc-click 3.4s var(--ease) infinite; transform-box: fill-box; transform-origin: center; }
+  .service.is-visible .a-box { animation: svc-float 3.6s ease-in-out infinite; }
+  .service.is-visible .a-card { animation: svc-float 3.6s ease-in-out 1.2s infinite; }
+  .service:hover .a-dash { animation: svc-spin 10s linear infinite; transform-box: fill-box; transform-origin: center; }
+}
+@keyframes svc-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes svc-pop { from { opacity: 0; transform: scale(.4); } to { opacity: 1; transform: scale(1); } }
+@keyframes svc-pen { 0% { transform: translate(-40px, 40px) rotate(-10deg); opacity: 0; } 60% { opacity: 1; } 100% { transform: none; opacity: 1; } }
+@keyframes svc-heart { 0%, 100% { transform: translateY(6px) scale(.9); } 40% { transform: translateY(-8px) scale(1.08); } 55% { transform: translateY(-6px) scale(1); } }
+@keyframes svc-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+@keyframes svc-cursor { 0% { transform: translate(-50px, 20px); } 45%, 70% { transform: translate(0, 0); } 55% { transform: translate(0, 0) scale(.85); } 100% { transform: translate(-50px, 20px); } }
+@keyframes svc-click { 0%, 50%, 62%, 100% { transform: scale(1); } 55% { transform: scale(.88); fill: var(--wine-soft); } }
+@keyframes svc-spin { to { transform: rotate(360deg); } }
 
 /* ---------- tiktok ---------- */
 .tiktok-list { list-style: none; padding: 0; margin: 0 0 2rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 1.2rem; }
@@ -212,6 +268,10 @@ html[dir="rtl"] .field input[dir="ltr"] { text-align: right; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; }
+  .service.is-flipped .service-flip { transform: none; }
+  .service-back { transform: none; }
+  .service.is-flipped .service-front { visibility: hidden; }
+  .service:not(.is-flipped) .service-back { visibility: hidden; }
   .btn:hover, .btn:active, .service:hover,
   .project-card:hover .project-media img, .socials a:hover { transform: none; }
   .project-card:hover .project-link .arrow { transform: none; }
@@ -252,10 +312,11 @@ html[dir="rtl"] .field input[dir="ltr"] { text-align: right; }
   .hero { min-height: 0; padding-block: 28px 40px; }
   .hero-hint { margin-top: 1.2rem; }
   .hero-inner { gap: 28px; }
-  html[lang="ar"] .hero-sub, html[lang="ar"] .service p, html[lang="ar"] .about-text p { font-size: 1.02rem; line-height: 1.8; }
+  html[lang="ar"] .hero-sub, html[lang="ar"] .service-desc, html[lang="ar"] .about-text p { font-size: 1.02rem; line-height: 1.8; }
 
-  .service { padding: 1.4rem 1.2rem; }
-  .service-quote { display: inline-flex; align-items: center; min-height: 44px; align-self: flex-start; }
+  .service-face { padding: 1.2rem 1.2rem 1.3rem; }
+  .svc-art { max-width: 300px; margin-inline: auto; }
+  .service-more { min-height: 44px; }
   .concept-badge { font-size: .78rem; }
   .socials a { min-height: 44px; }
   .contact-form .btn { justify-self: stretch; justify-content: center; }
